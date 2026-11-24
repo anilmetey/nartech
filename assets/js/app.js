@@ -14,8 +14,8 @@
   };
 
   const selectedLanguage = () => {
-    try { return localStorage.getItem('nartech-language') || 'tr'; }
-    catch { return 'tr'; }
+    try { return localStorage.getItem('nartech-language') || 'en'; }
+    catch { return 'en'; }
   };
   const setLanguage = language => {
     language = language === 'en' ? 'en' : 'tr';
@@ -23,6 +23,9 @@
     root.setAttribute('data-language', language);
     root.lang = language;
     const english = language === 'en';
+    document.querySelectorAll('.footer-tagline .lang-en').forEach(element => {
+      element.textContent = 'The Right Engineering & The Right Products';
+    });
     if (root.dataset.titleEn && root.dataset.titleTr) {
       document.title = english ? root.dataset.titleEn : root.dataset.titleTr;
     }
@@ -400,7 +403,7 @@
 
     const defaultBannerHTML = {
       tr: '<strong>Doğru Mühendislik &amp; Doğru Ürün:</strong> Müşteri gereksinimlerinden nihai çözüme kesintisiz, güvenilir ve sertifikalı süreç.',
-      en: '<strong>The Right Engineering &amp; The Right Product:</strong> Seamless, certified, and reliable flow from technical requirements to final solutions.'
+      en: '<strong>The Right Engineering &amp; The Right Products:</strong> Seamless, certified, and reliable flow from technical requirements to final solutions.'
     };
 
     let activeNode = null;

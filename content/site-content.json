@@ -2,7 +2,7 @@
   "home": {
     "titleTr": "Doğru Mühendislik & Doğru Ürün.",
     "bodyTr": "Petrol & Gaz, Petrokimya, Kimya, Su, Upstream, Downstream ve Offshore sektörlerinde; uluslararası güvenlik, kalite ve performans standartlarına tam uyumlu, dünya standartlarında mühendislik çözümleri sunuyoruz.",
-    "titleEn": "The Right Engineering & The Right Product. ",
+    "titleEn": "The Right Engineering & The Right Products",
     "bodyEn": "We provide world-class engineering solutions across the Oil & Gas, Petrochemical, Chemical, Water, Upstream, Downstream, and Offshore industries, fully compliant with international safety, quality, and performance standards."
   },
   "about": {
@@ -56,10 +56,6 @@
   "homeWhatWeDo": {
     "paragraphsTr": [
       {
-        "text": "Petrol & Gaz, Petrokimya, Kimya, Su, Upstream, Downstream ve Offshore sektörlerinde; uluslararası güvenlik, kalite ve performans standartlarına tam uyumlu, dünya standartlarında mühendislik çözümleri sunuyoruz.",
-        "source": "Mahmut Tunaz: 2026-11-08"
-      },
-      {
         "text": "Ayrıca tank terminalleri, rafineriler ve önde gelen EPC yüklenicileri için uzmanlaşmış ürün tedariki ve mühendislik çözümleri sunuyoruz.",
         "source": "Mahmut Tunaz: 2026-11-08"
       },
@@ -78,10 +74,6 @@
     ],
     "paragraphsEn": [
       {
-        "text": "We provide world-class engineering solutions across the Oil & Gas, Petrochemical, Chemical, Water, Upstream, Downstream, and Offshore industries, fully compliant with international safety, quality, and performance standards.",
-        "source": "Mahmut Tunaz: 2026-11-08"
-      },
-      {
         "text": "In addition, we provide specialized product procurement and engineering solutions for tank terminals, refineries, and leading EPC contractors.",
         "source": "Mahmut Tunaz: 2026-11-08"
       },
@@ -97,7 +89,9 @@
         "text": "To us, the right product does more than meet technical specifications. It brings together safety, performance, operational efficiency, and long-term value.",
         "source": "Mahmut Tunaz: 2026-11-08"
       }
-    ]
+    ],
+    "titleTr": "Stratejik Proje Ortağınız",
+    "titleEn": "Your Strategic Project Partner"
   },
   "whatWeDo": {
     "titleTr": "Doğru Mühendislik & Doğru Ürün.",
@@ -127,7 +121,7 @@
         "source": "Mahmut Tunaz: 2026-11-08"
       }
     ],
-    "titleEn": "The Right Engineering & The Right Product. ",
+    "titleEn": "The Right Engineering & The Right Products",
     "paragraphsEn": [
       {
         "text": "We provide world-class engineering solutions across the Oil & Gas, Petrochemical, Chemical, Water, Upstream, Downstream, and Offshore industries, fully compliant with international safety, quality, and performance standards.",
@@ -728,8 +722,8 @@
           "source": 56
         }
       ],
-      "titleTr": "1-Depolama Tankı Ekipmanları",
-      "titleEn": "1-Storage Tank Equipments"
+      "titleTr": "1-Depolama Tankı Ekipmanları (ATEX Sertifikalı)",
+      "titleEn": "1-Storage Tank Equipments (ATEX Certified)"
     },
     {
       "id": "fire-fighting-equipments",
@@ -1311,6 +1305,74 @@
       ],
       "titleTr": "11-Rafineri ve Tank Terminali Yedek Parça",
       "titleEn": "11-Spare Part for Refineries & Tank Terminals"
+    },
+    {
+      "id": "surge-vessel-bladder",
+      "title": {
+        "text": "12-Surge Vessel Bladder",
+        "source": "User-provided product copy"
+      },
+      "items": [
+        {
+          "id": "surge-vessel-bladder",
+          "titleTr": "Denge Tankı Membranı",
+          "titleEn": "Surge Vessel Bladder",
+          "tr": [
+            {
+              "text": "Basınçlı kap içindeki esnek elastomerik bir membran olan denge tankı membranı, sıvıyı sıkıştırılmış hava veya azottan ayırarak basınç dalgalanmalarını emer ve boru hatlarında su darbesini ve su sütunu ayrılmasını önler.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "Özel Üretim: Her membran, ilgili tankın iç boyutlarına ve özelliklerine uyacak şekilde özel olarak üretilir; bu da doğru uyum ve güvenilir performans sağlar.",
+              "source": "User-provided product copy"
+            }
+          ],
+          "en": [
+            {
+              "text": "A surge vessel bladder is a flexible elastomeric membrane installed inside a pressure vessel. It separates the liquid from compressed air or nitrogen, absorbing pressure fluctuations and preventing water hammer and water column separation in pipelines.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "Custom Manufacturing: Each bladder is specially manufactured to match the internal dimensions and specifications of its corresponding tank, ensuring proper fit and reliable performance.",
+              "source": "User-provided product copy"
+            }
+          ],
+          "children": [],
+          "source": "User-provided product copy"
+        }
+      ],
+      "titleTr": "12-Denge Tankı Membranı",
+      "titleEn": "12-Surge Vessel Bladder"
+    },
+    {
+      "id": "rupture-disc",
+      "title": {
+        "text": "13-Rupture Disc",
+        "source": "User-provided product copy"
+      },
+      "titleTr": "13-Patlama Diski",
+      "titleEn": "13-Rupture Disc",
+      "items": [
+        {
+          "id": "rupture-disc",
+          "titleTr": "Patlama Diski",
+          "titleEn": "Rupture Disc",
+          "tr": [
+            {
+              "text": "Patlama diski, basınçlı sistemleri aşırı basınca veya vakuma karşı korumak için tasarlanmış, tek kullanımlık bir güvenlik cihazıdır. Önceden belirlenmiş bir basınçta patlayarak kimyasal, petrokimya, buhar, gaz ve sıvı sistemlerinde anında basınç tahliyesi sağlar. Ayrıca, ek koruma sağlamak ve vana hasarını önlemek için emniyet vanalarının yanına da monte edilebilir.",
+              "source": "User-provided product copy"
+            }
+          ],
+          "en": [
+            {
+              "text": "A rupture disc is a one-time-use safety device designed to protect pressurized systems against excessive pressure or vacuum. It bursts at a predefined pressure, providing instant pressure relief in chemical, petrochemical, steam, gas, and liquid systems. It can also be installed alongside safety valves to provide additional protection and prevent valve damage.",
+              "source": "User-provided product copy"
+            }
+          ],
+          "children": [],
+          "source": "User-provided product copy"
+        }
+      ]
     }
   ]
 }
