@@ -957,6 +957,12 @@ main { min-height: 58vh; }
   min-width: 0;
   overflow-wrap: anywhere;
 }
+html[data-language="ru"] .catalog-index a,
+html[data-language="ru"] .catalog-index a > .lang-ru {
+  overflow-wrap: break-word;
+  -webkit-hyphens: auto;
+  hyphens: auto;
+}
 .catalog-index a::before {
   position: absolute;
   top: 13px;
@@ -2245,6 +2251,22 @@ a.product-card[href$="foam-tanks.html"] .product-card-media { overflow: hidden; 
   .home-what-hub { width: min(280px,82%); height: 72px; padding: 12px 18px; }
   .home-what-outcomes { gap: 8px; }
   .home-what-outcomes > div { min-height: 60px; padding: 8px 1px; font-size: 11px; letter-spacing: -.02em; white-space: nowrap; }
+  html[data-language="ru"] .home-what-card h3,
+  html[data-language="ru"] .home-what-card p {
+    overflow-wrap: break-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+  html[data-language="ru"] .home-what-outcomes > div {
+    min-width: 0;
+    padding: 8px 5px;
+    font-size: clamp(10px, 2.75vw, 12px);
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: break-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
 }
 @media (max-width: 359px) {
   .home-what-board { grid-template-rows: auto 72px auto; gap: 10px; padding-inline: 9px; }
