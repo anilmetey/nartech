@@ -1,11 +1,15 @@
 (() => {
   const root = document.documentElement;
+  const ruCopy = window.nartechRussianTranslations || {};
+  const ruParagraphs = window.nartechRussianParagraphs || {};
+  const originalTextNodes = new WeakMap();
   const statusCopy = {
-    sent: { tr: 'Gönderildi', en: 'Sent' },
-    failed: { tr: 'Gönderilemedi', en: 'Could not send' },
+    sent: { tr: 'Gönderildi', en: 'Sent', ru: 'Отправлено' },
+    failed: { tr: 'Gönderilemedi', en: 'Could not send', ru: 'Не удалось отправить' },
     draftOpened: {
       tr: 'E-posta taslağı açıldı. Göndermek için e-posta uygulamanızda Gönder’e basın.',
       en: 'Email draft opened. Press Send in your email app to send it.',
+      ru: 'Черновик письма открыт. Чтобы отправить его, нажмите «Отправить» в почтовом приложении.',
     },
   };
   const setStatus = (element, key) => {
@@ -17,22 +21,132 @@
     try { return localStorage.getItem('nartech-language') || 'en'; }
     catch { return 'en'; }
   };
+  const prepareRussianContent = () => {
+    if (document.documentElement.dataset.ruContentReady === 'true') return;
+    document.querySelectorAll('.lang-en').forEach(source => {
+      if (source.parentElement?.closest('.lang-en')) return;
+      const translated = source.cloneNode(true);
+      translated.classList.remove('lang-en');
+      translated.classList.add('lang-ru');
+      translated.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+      if (translated.matches('[data-count-up]')) {
+        translated.dataset.countPrefix = 'Более ';
+        translated.dataset.countSuffix = ' лет';
+        translated.textContent = `Более ${translated.dataset.countUp} лет`;
+      }
+      translated.querySelectorAll('[data-count-up]').forEach(element => {
+        element.dataset.countPrefix = 'Более ';
+        element.dataset.countSuffix = ' лет';
+        element.textContent = `Более ${element.dataset.countUp} лет`;
+      });
+      const applyParagraphOverrides = container => {
+        const candidates = container.matches('p') ? [container] : [...container.querySelectorAll('p')];
+        candidates.forEach(p => {
+          const normalized = p.innerHTML.replace(/&nbsp;|[\s\u00a0]+/g, ' ').trim();
+          if (normalized in ruParagraphs) {
+            p.innerHTML = ruParagraphs[normalized];
+            p.dataset.ruParagraphTranslated = 'true';
+          }
+        });
+      };
+      applyParagraphOverrides(translated);
+      const walker = document.createTreeWalker(translated, NodeFilter.SHOW_TEXT);
+      const nodesToTranslate = [];
+      let current;
+      while ((current = walker.nextNode())) {
+        if (!current.parentElement?.closest('[data-ru-paragraph-translated="true"]')) {
+          nodesToTranslate.push(current);
+        }
+      }
+      nodesToTranslate.forEach(node => {
+        const original = node.nodeValue;
+        const trimmed = original.trim();
+        if (!trimmed || !(trimmed in ruCopy)) return;
+        const sourceId = node.parentElement?.closest('[data-source]')?.dataset.source;
+        const sourceOverrides = {
+          'Products (3).docx:180': {
+            The: '',
+            'ATEX-Certified': 'Сертифицированная по ATEX',
+            'Retractable Grounding Reel (RGR)': 'катушка заземления с автоматической намоткой (RGR)',
+          },
+        };
+        const contextTranslation = sourceOverrides[sourceId]?.[trimmed] ?? ruCopy[trimmed];
+        const leading = original.match(/^\s*/)?.[0] || '';
+        const trailing = original.match(/\s*$/)?.[0] || '';
+        node.nodeValue = `${leading}${contextTranslation}${trailing}`;
+      });
+      translated.querySelectorAll('[data-ru-paragraph-translated]').forEach(el => el.removeAttribute('data-ru-paragraph-translated'));
+      if (translated.hasAttribute('data-ru-paragraph-translated')) translated.removeAttribute('data-ru-paragraph-translated');
+      source.after(translated);
+    });
+    document.querySelectorAll('[data-title-en]').forEach(element => {
+      element.dataset.titleRu = ruCopy[element.dataset.titleEn] || element.dataset.titleEn;
+    });
+    document.querySelectorAll('[data-aria-en]').forEach(element => {
+      element.dataset.ariaRu = ruCopy[element.dataset.ariaEn] || element.dataset.ariaEn;
+    });
+    document.querySelectorAll('[data-alt-en]').forEach(element => {
+      element.dataset.altRu = ruCopy[element.dataset.altEn] || element.dataset.altEn;
+    });
+    document.querySelectorAll('[data-open-label-en]').forEach(element => {
+      element.dataset.openLabelRu = ruCopy[element.dataset.openLabelEn] || 'Открыть меню';
+      element.dataset.closeLabelRu = ruCopy[element.dataset.closeLabelEn] || 'Закрыть меню';
+    });
+    document.querySelectorAll('[data-placeholder-en]').forEach(element => {
+      element.dataset.placeholderRu = ruCopy[element.dataset.placeholderEn] || element.dataset.placeholderEn;
+    });
+    document.querySelectorAll('[data-i18n-en]').forEach(element => {
+      element.dataset.i18nRu = ruCopy[element.dataset.i18nEn] || element.dataset.i18nEn;
+    });
+    document.querySelectorAll('.language-toggle').forEach(element => element.setAttribute('aria-label', 'Язык'));
+    document.documentElement.dataset.ruContentReady = 'true';
+  };
+  const setAttributesForLanguage = (selector, trKey, enKey, ruKey, attribute) => {
+    document.querySelectorAll(selector).forEach(element => {
+      const value = root.dataset.language === 'ru' ? element.dataset[ruKey]
+        : root.dataset.language === 'en' ? element.dataset[enKey] : element.dataset[trKey];
+      if (value) element.setAttribute(attribute, value);
+    });
+  };
+  const translateUnwrappedText = language => {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent || parent.closest('.lang-en, .lang-tr, .lang-ru, .language-toggle, script, style, noscript')) continue;
+      const value = node.nodeValue;
+      if (language === 'ru') {
+        if (!originalTextNodes.has(node)) originalTextNodes.set(node, value);
+        const key = value.trim();
+        if (key in ruCopy) {
+          const leading = value.match(/^\s*/)?.[0] || '';
+          const trailing = value.match(/\s*$/)?.[0] || '';
+          node.nodeValue = `${leading}${ruCopy[key]}${trailing}`;
+        }
+      } else if (originalTextNodes.has(node)) {
+        node.nodeValue = originalTextNodes.get(node);
+        originalTextNodes.delete(node);
+      }
+    }
+  };
   const setLanguage = language => {
-    language = language === 'en' ? 'en' : 'tr';
+    language = ['tr', 'en', 'ru'].includes(language) ? language : 'tr';
+    if (language === 'ru') prepareRussianContent();
     root.dataset.language = language;
     root.setAttribute('data-language', language);
     root.lang = language;
     const english = language === 'en';
+    const russian = language === 'ru';
     document.querySelectorAll('.footer-tagline .lang-en').forEach(element => {
       element.textContent = 'The Right Engineering & The Right Products';
     });
     if (root.dataset.titleEn && root.dataset.titleTr) {
-      document.title = english ? root.dataset.titleEn : root.dataset.titleTr;
+      document.title = english ? root.dataset.titleEn : russian ? root.dataset.titleRu : root.dataset.titleTr;
     }
     const menuButton = document.querySelector('[data-nav-toggle]');
     if (menuButton) {
       const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
-      const labelLanguage = english ? 'En' : 'Tr';
+      const labelLanguage = english ? 'En' : russian ? 'Ru' : 'Tr';
       const labelAction = isOpen ? 'close' : 'open';
       const labelVal = menuButton.dataset[`${labelAction}Label${labelLanguage}`];
       if (labelVal) menuButton.setAttribute('aria-label', labelVal);
@@ -46,18 +160,13 @@
         button.classList.remove('is-active');
       }
     });
-    document.querySelectorAll('[data-aria-tr][data-aria-en]').forEach(element => {
-      element.setAttribute('aria-label', english ? element.dataset.ariaEn : element.dataset.ariaTr);
-    });
-    document.querySelectorAll('[data-alt-tr][data-alt-en]').forEach(element => {
-      element.setAttribute('alt', english ? element.dataset.altEn : element.dataset.altTr);
-    });
+    setAttributesForLanguage('[data-aria-tr][data-aria-en]', 'ariaTr', 'ariaEn', 'ariaRu', 'aria-label');
+    setAttributesForLanguage('[data-alt-tr][data-alt-en]', 'altTr', 'altEn', 'altRu', 'alt');
+    setAttributesForLanguage('[data-placeholder-tr][data-placeholder-en]', 'placeholderTr', 'placeholderEn', 'placeholderRu', 'placeholder');
     document.querySelectorAll('[data-i18n-tr][data-i18n-en]').forEach(element => {
-      element.textContent = english ? element.dataset.i18nEn : element.dataset.i18nTr;
+      element.textContent = english ? element.dataset.i18nEn : russian ? element.dataset.i18nRu : element.dataset.i18nTr;
     });
-    document.querySelectorAll('[data-placeholder-tr][data-placeholder-en]').forEach(element => {
-      element.setAttribute('placeholder', english ? element.dataset.placeholderEn : element.dataset.placeholderTr);
-    });
+    translateUnwrappedText(language);
     document.querySelectorAll('[data-status-key]').forEach(element => {
       element.textContent = statusCopy[element.dataset.statusKey]?.[language] || '';
     });
@@ -98,7 +207,7 @@
   if (navToggle && siteNav && navBackdrop) {
     const mobileNav = window.matchMedia('(max-width: 1100px)');
     const menuLabel = opened => {
-      const language = root.dataset.language === 'en' ? 'En' : 'Tr';
+      const language = root.dataset.language === 'en' ? 'En' : root.dataset.language === 'ru' ? 'Ru' : 'Tr';
       navToggle.setAttribute('aria-label', navToggle.dataset[`${opened ? 'close' : 'open'}Label${language}`]);
     };
     const closeMenu = returnFocus => {
@@ -172,7 +281,7 @@
         else indicator.removeAttribute('aria-current');
       });
     };
-    const format = value => new Intl.NumberFormat(root.dataset.language === 'en' ? 'en-US' : 'tr-TR', {
+    const format = value => new Intl.NumberFormat(root.dataset.language === 'en' ? 'en-US' : root.dataset.language === 'ru' ? 'ru-RU' : 'tr-TR', {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     }).format(Number(value));
@@ -196,6 +305,13 @@
         thermal: 'Thermal Venting Contribution',
         out: 'Total Outbreathing (Pressure Valve Capacity)',
         in: 'Total Inbreathing (Vacuum Valve Capacity)',
+      } : root.dataset.language === 'ru' ? {
+        capacity: 'Объём резервуара',
+        fill: 'Максимальная скорость заполнения',
+        empty: 'Максимальная скорость опорожнения',
+        thermal: 'Вклад термического дыхания',
+        out: 'Общий расход при выходе газа (пропускная способность клапана давления)',
+        in: 'Общий расход при поступлении газа (пропускная способность вакуумного клапана)',
       } : {
         capacity: 'Tank Kapasitesi',
         fill: 'Maksimum Dolum Debisi',
@@ -292,9 +408,11 @@
       event.preventDefault();
       if (!contactForm.reportValidity()) return;
       const form = new FormData(contactForm);
-      const language = root.dataset.language === 'en' ? 'en' : 'tr';
+      const language = root.dataset.language;
       const values = language === 'en'
         ? { name: 'Name', phone: 'Phone Number', description: 'Description', product: 'Product', subject: 'NarTech Contact Request' }
+        : language === 'ru'
+          ? { name: 'Имя и фамилия', phone: 'Телефон', description: 'Описание', product: 'Продукт', subject: 'Запрос через сайт NarTech' }
         : { name: 'Ad Soyad', phone: 'Telefon No', description: 'Açıklama', product: 'Ürün', subject: 'NarTech İletişim Talebi' };
       const lines = [
         `${values.name}: ${form.get('name')}`,
@@ -320,6 +438,7 @@
       if (reducedMotion) return;
       proofStrip.querySelectorAll('[data-count-up]').forEach(element => {
         const target = Number(element.dataset.countUp);
+        const prefix = element.dataset.countPrefix || '';
         const suffix = element.dataset.countSuffix || '';
         const duration = 1500;
         const startedAt = performance.now();
@@ -328,10 +447,10 @@
           const progress = Math.min((now - startedAt) / duration, 1);
           const easeOut = 1 - Math.pow(1 - progress, 3);
           const count = progress < 1 ? Math.min(target, Math.floor(target * easeOut) + 1) : target;
-          element.textContent = `${count}${suffix}`;
+          element.textContent = `${prefix}${count}${suffix}`;
           if (progress < 1) requestAnimationFrame(update);
           else {
-            element.textContent = `${target}${suffix}`;
+            element.textContent = `${prefix}${target}${suffix}`;
             element.classList.remove('is-counting');
           }
         };
@@ -403,13 +522,20 @@
 
     const defaultBannerHTML = {
       tr: '<strong>Doğru Mühendislik &amp; Doğru Ürün:</strong> Müşteri gereksinimlerinden nihai çözüme kesintisiz, güvenilir ve sertifikalı süreç.',
-      en: '<strong>The Right Engineering &amp; The Right Products:</strong> Seamless, certified, and reliable flow from technical requirements to final solutions.'
+      en: '<strong>The Right Engineering &amp; The Right Products:</strong> Seamless, certified, and reliable flow from technical requirements to final solutions.',
+      ru: '<strong>Правильная инженерия и правильная продукция:</strong> Надёжный и сертифицированный путь от технических требований до готового решения.'
     };
+    Object.values(nodeInfoMap).forEach(info => {
+      info.ru = {
+        title: ruCopy[info.en.title] || info.en.title,
+        desc: ruCopy[info.en.desc] || info.en.desc,
+      };
+    });
 
     let activeNode = null;
 
     const renderBanner = () => {
-      const lang = root.dataset.language === 'en' ? 'en' : 'tr';
+      const lang = root.dataset.language === 'en' ? 'en' : root.dataset.language === 'ru' ? 'ru' : 'tr';
       if (activeNode && nodeInfoMap[activeNode]) {
         const info = nodeInfoMap[activeNode][lang];
         bannerText.innerHTML = `<strong>${info.title}:</strong> ${info.desc}`;

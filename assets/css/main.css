@@ -30,24 +30,30 @@ button, a, summary, input, textarea { -webkit-tap-highlight-color: transparent; 
 :focus-visible { outline: 3px solid #a65e3e; outline-offset: 3px; }
 [hidden] { display: none !important; }
 /* Multilingual Display Control */
-html:not([data-language="en"]) .lang-en,
-html[data-language="tr"] .lang-en {
+html:not([data-language]) .lang-en,
+html:not([data-language]) .lang-ru,
+html[data-language="tr"] .lang-en,
+html[data-language="tr"] .lang-ru,
+html[data-language="en"] .lang-tr,
+html[data-language="en"] .lang-ru,
+html[data-language="ru"] .lang-tr,
+html[data-language="ru"] .lang-en {
   display: none !important;
 }
-html[data-language="en"] .lang-tr {
-  display: none !important;
-}
+html[data-language="ru"] .lang-ru { display: revert !important; }
 .site-nav a .lang-tr,
-.site-nav a .lang-en {
+.site-nav a .lang-en,
+.site-nav a .lang-ru {
   text-decoration: none !important;
 }
-html:not([data-language="en"]) .site-nav a .lang-tr,
-html[data-language="tr"] .site-nav a .lang-tr {
+html:not([data-language]) .site-nav a .lang-tr,
+html[data-language="tr"] .site-nav a .lang-tr,
+html[data-language="en"] .site-nav a .lang-en,
+html[data-language="ru"] .site-nav a .lang-ru {
   display: inline !important;
 }
-html[data-language="en"] .site-nav a .lang-en {
-  display: inline !important;
-}
+html[data-language="ru"] .site-nav a .lang-tr,
+html[data-language="ru"] .site-nav a .lang-en { display: none !important; }
 .site-header { position: sticky; top: 0; z-index: 120; background: #fff; border-bottom: 2px solid var(--green); }
 .header-inner { width: min(100% - 40px, var(--page-width)); margin: 0 auto; padding: 8px 0 13px; display: grid; justify-items: center; }
 .brand { display: inline-flex; justify-content: center; align-items: center; width: min(420px, 78vw); height: 132px; }
@@ -592,7 +598,8 @@ main { min-height: 58vh; }
 .home-who-heading h2 { margin: 0; color: var(--green); font-size: clamp(28px, 2.8vw, 36px); font-weight: 700; letter-spacing: -0.3px; line-height: 1.25; }
 .home-who-copy p { max-width: 780px; margin: 0 0 12px; color: #34463b; font-size: 15px; line-height: 1.7; }
 .home-who-copy .lang-tr p:first-of-type,
-.home-who-copy .lang-en p:first-of-type {
+.home-who-copy .lang-en p:first-of-type,
+.home-who-copy .lang-ru p:first-of-type {
   font-size: 16px;
   line-height: 1.7;
   color: #1e293b;
@@ -602,7 +609,8 @@ main { min-height: 58vh; }
   border-left: 3px solid var(--green);
 }
 .home-who-copy .lang-tr p:nth-of-type(2),
-.home-who-copy .lang-en p:nth-of-type(2) {
+.home-who-copy .lang-en p:nth-of-type(2),
+.home-who-copy .lang-ru p:nth-of-type(2) {
   font-size: 15px;
   line-height: 1.75;
   color: #64748b;
@@ -659,7 +667,8 @@ main { min-height: 58vh; }
 .home-what-intro-heading h2 { margin: 0; color: var(--green); font-size: clamp(27px, 2.7vw, 34px); font-weight: 700; letter-spacing: -.035em; line-height: 1.16; text-wrap: balance; }
 .home-what-intro-copy { max-width: none; color: #34463b; }
 .home-what-intro-copy > .lang-tr,
-.home-what-intro-copy > .lang-en { display: block; }
+.home-what-intro-copy > .lang-en,
+.home-what-intro-copy > .lang-ru { display: block; }
 .home-what-intro-copy p { margin: 0 0 14px; color: #34463b; font-size: clamp(14.5px, 1.1vw, 16px); line-height: 1.68; }
 .home-what-intro-copy p:last-child { max-width: 900px; margin: 2px 0 0; padding-left: 13px; border-left: 2px solid #8bb69a; color: var(--green); font-weight: 550; }
 .home-story-section { padding: 0 0 clamp(30px, 4vw, 48px); }
@@ -836,13 +845,15 @@ main { min-height: 58vh; }
   .home-who-heading h2 { font-size: 28px; }
   .home-who-copy p { font-size: 14px; line-height: 1.6; }
   .home-who-copy .lang-tr p:first-of-type,
-  .home-who-copy .lang-en p:first-of-type {
+  .home-who-copy .lang-en p:first-of-type,
+  .home-who-copy .lang-ru p:first-of-type {
     padding-left: 14px;
     border-left: 2.5px solid var(--green);
     font-size: 14.5px;
   }
   .home-who-copy .lang-tr p:nth-of-type(2),
-  .home-who-copy .lang-en p:nth-of-type(2) {
+  .home-who-copy .lang-en p:nth-of-type(2),
+  .home-who-copy .lang-ru p:nth-of-type(2) {
     padding-left: 16.5px;
     font-size: 14px;
   }
@@ -937,7 +948,14 @@ main { min-height: 58vh; }
   font-size: 14px;
   font-weight: 660;
   line-height: 1.4;
+  overflow-wrap: anywhere;
   transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+.catalog-index a > .lang-tr,
+.catalog-index a > .lang-en,
+.catalog-index a > .lang-ru {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .catalog-index a::before {
   position: absolute;
@@ -1646,7 +1664,8 @@ main { min-height: 58vh; }
 .pvrv-product-specs { max-width: 1040px; margin: 42px auto 0; }
 .product-detail-specs .product-copy { padding: 4px 0; }
 .product-detail-specs .product-copy > .lang-tr,
-.product-detail-specs .product-copy > .lang-en { max-width: 860px; color: var(--muted); }
+.product-detail-specs .product-copy > .lang-en,
+.product-detail-specs .product-copy > .lang-ru { max-width: 860px; color: var(--muted); }
 .product-detail-specs .product-specs-wrap { margin: 34px 0 24px; padding-top: 22px; border-top: 1px solid var(--line); }
 .product-detail-specs .specs-heading { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; color: var(--green); font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
 .product-detail-specs .specs-heading::before { content: ""; width: 3px; height: 20px; background: var(--green); border-radius: 2px; }
@@ -1674,7 +1693,8 @@ main { min-height: 58vh; }
 }
 .product-detail-specs.category-feature-layout { display: block; }
 .product-detail-specs .category-intro > .lang-tr,
-.product-detail-specs .category-intro > .lang-en { max-width: 860px; color: var(--muted); }
+.product-detail-specs .category-intro > .lang-en,
+.product-detail-specs .category-intro > .lang-ru { max-width: 860px; color: var(--muted); }
 
 /* Keep individual product pages on the same image-left, copy-right layout. */
 .product-detail > .detail-layout:not(.detail-layout-copy) {
@@ -1813,6 +1833,16 @@ a.product-card[href$="foam-tanks.html"] .product-card-media { overflow: hidden; 
   transform: none;
 }
 
+/* Keep the transparent Loading Arms render contained in its category thumbnail. */
+.loading-arms-category .product-card-media,
+.retractable-grounding-cable-category .product-card-media,
+.gas-scrubber-systems-category .product-card-media,
+.industrial-silencers-category .product-card-media { position: relative; width: 100%; height: clamp(190px, 22vw, 280px); aspect-ratio: auto; overflow: hidden; }
+.loading-arms-category .product-card-media img,
+.retractable-grounding-cable-category .product-card-media img,
+.gas-scrubber-systems-category .product-card-media img,
+.industrial-silencers-category .product-card-media img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: 100%; max-height: 100%; object-fit: contain; object-position: center; }
+
 /* Keep the single-product category images for items 12 and 13 inside their cards. */
 .surge-vessel-bladder-category .product-card-media,
 .rupture-disc-category .product-card-media {
@@ -1820,6 +1850,21 @@ a.product-card[href$="foam-tanks.html"] .product-card-media { overflow: hidden; 
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+.floatin-suction-units-category .product-card-media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.floatin-suction-units-category .product-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
 }
 .surge-vessel-bladder-category .product-card-media img,
 .rupture-disc-category .product-card-media img {
@@ -2331,25 +2376,33 @@ a.product-card[href$="foam-tanks.html"] .product-card-media { overflow: hidden; 
     flex: 0 0 auto;
   }
   .site-nav > a:not(.mobile-nav-brand) > .lang-tr,
-  .site-nav > a:not(.mobile-nav-brand) > .lang-en {
+  .site-nav > a:not(.mobile-nav-brand) > .lang-en,
+  .site-nav > a:not(.mobile-nav-brand) > .lang-ru {
     grid-area: nav-label;
     display: inline-block !important;
     width: max-content;
     justify-self: start;
   }
-  html:not([data-language="en"]) .site-nav > a > .lang-en,
+  html:not([data-language]) .site-nav > a > .lang-en,
+  html:not([data-language]) .site-nav > a > .lang-ru,
   html[data-language="tr"] .site-nav > a > .lang-en,
-  html[data-language="en"] .site-nav > a > .lang-tr {
+  html[data-language="tr"] .site-nav > a > .lang-ru,
+  html[data-language="en"] .site-nav > a > .lang-tr,
+  html[data-language="en"] .site-nav > a > .lang-ru,
+  html[data-language="ru"] .site-nav > a > .lang-tr,
+  html[data-language="ru"] .site-nav > a > .lang-en {
     visibility: hidden !important;
   }
-  html:not([data-language="en"]) .site-nav > a > .lang-tr,
+  html:not([data-language]) .site-nav > a > .lang-tr,
   html[data-language="tr"] .site-nav > a > .lang-tr,
-  html[data-language="en"] .site-nav > a > .lang-en {
+  html[data-language="en"] .site-nav > a > .lang-en,
+  html[data-language="ru"] .site-nav > a > .lang-ru {
     visibility: visible !important;
   }
   .site-nav > a:not(.mobile-nav-brand)::after { display: none !important; }
   .site-nav > a:not(.mobile-nav-brand) > .lang-tr::after,
-  .site-nav > a:not(.mobile-nav-brand) > .lang-en::after {
+  .site-nav > a:not(.mobile-nav-brand) > .lang-en::after,
+  .site-nav > a:not(.mobile-nav-brand) > .lang-ru::after {
     position: absolute;
     right: 0;
     bottom: 2px;
@@ -2364,10 +2417,13 @@ a.product-card[href$="foam-tanks.html"] .product-card-media { overflow: hidden; 
   }
   .site-nav > a[aria-current="page"] > .lang-tr::after,
   .site-nav > a[aria-current="page"] > .lang-en::after,
+  .site-nav > a[aria-current="page"] > .lang-ru::after,
   .site-nav > a:not(.mobile-nav-brand):hover > .lang-tr::after,
   .site-nav > a:not(.mobile-nav-brand):hover > .lang-en::after,
+  .site-nav > a:not(.mobile-nav-brand):hover > .lang-ru::after,
   .site-nav > a:not(.mobile-nav-brand):focus-visible > .lang-tr::after,
-  .site-nav > a:not(.mobile-nav-brand):focus-visible > .lang-en::after { transform: scaleX(1); }
+  .site-nav > a:not(.mobile-nav-brand):focus-visible > .lang-en::after,
+  .site-nav > a:not(.mobile-nav-brand):focus-visible > .lang-ru::after { transform: scaleX(1); }
 }
 
 /* Product detail galleries: consistent, bounded frames that never crop product renders. */

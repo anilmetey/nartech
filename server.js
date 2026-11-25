@@ -145,7 +145,8 @@ function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 }
 function fixed(value, language) {
-  return new Intl.NumberFormat(language === 'en' ? 'en-US' : 'tr-TR', {
+  const locale = language === 'en' ? 'en-US' : language === 'ru' ? 'ru-RU' : 'tr-TR';
+  return new Intl.NumberFormat(locale, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(value);
@@ -175,6 +176,18 @@ const REPORT_COPY = {
     outbreathing: 'Total Outbreathing (Pressure Valve Capacity)',
     inbreathing: 'Total Inbreathing (Vacuum Valve Capacity)',
     disclaimer: 'Legal Notice and Disclaimer: All calculations, data, and results in this report are for informational purposes only and are not binding for engineering or commercial purposes. Equipment selection, sizing, and project design must be verified with regard to site conditions, meteorological data, pipeline dynamics, and applicable local and international standards.',
+  },
+  ru: {
+    subject: 'Результаты расчета вентиляции по API 2000 (7-е издание)',
+    title: 'Программа расчета вентиляции по API 2000 (7-е издание)',
+    capacity: 'Объём резервуара',
+    fillRate: 'Максимальная скорость заполнения',
+    emptyRate: 'Максимальная скорость опорожнения',
+    results: 'ИТОГОВЫЕ РЕЗУЛЬТАТЫ РАСЧЕТА',
+    thermal: 'Вклад термического дыхания',
+    outbreathing: 'Общий расход при выходе газа (пропускная способность клапана давления)',
+    inbreathing: 'Общий расход при поступлении газа (пропускная способность вакуумного клапана)',
+    disclaimer: 'Правовое уведомление и отказ от ответственности. Все расчеты, данные и результаты в этом отчете приведены только для сведения и не являются основанием для инженерных или коммерческих решений. Окончательный выбор и расчет оборудования, а также проектирование должны быть проверены с учетом условий на площадке, метеорологических данных, динамики трубопровода и применимых местных и международных стандартов.',
   },
 };
 
@@ -218,7 +231,7 @@ async function apiRequest(req, res, pathname) {
 
   if (pathname === '/api/api2000-report') {
     const { recipientEmail, calculation } = payload || {};
-    const language = payload?.language === 'en' ? 'en' : 'tr';
+    const language = ['en', 'ru'].includes(payload?.language) ? payload.language : 'tr';
     if (!isEmail(recipientEmail) || !calculation || typeof calculation !== 'object') return jsonResponse(res, 400, { message: 'Gönderilemedi' });
     const capacity = calculation.tank_capacity_m3;
     const fillRate = calculation.max_fill_rate_m3h;
@@ -235,7 +248,7 @@ async function apiRequest(req, res, pathname) {
 
   if (pathname === '/api/contact') {
     const { name, phone, description } = payload || {};
-    const language = payload?.language === 'en' ? 'en' : 'tr';
+    const language = ['en', 'ru'].includes(payload?.language) ? payload.language : 'tr';
     if (typeof name !== 'string' || !name.trim() || name.length > 150 || typeof phone !== 'string' || !phone.trim() || phone.length > 80 || typeof description !== 'string' || !description.trim() || description.length > 5000) {
       return jsonResponse(res, 400, { message: 'Gönderilemedi' });
     }
@@ -244,7 +257,9 @@ async function apiRequest(req, res, pathname) {
     const product = typeof payload.product === 'string' && /^[a-z0-9-]{1,100}$/.test(payload.product) ? payload.product : '';
     const labels = language === 'en'
       ? { name: 'Name', phone: 'Phone Number', description: 'Description', product: 'Product' }
-      : { name: 'Ad Soyad', phone: 'Telefon No', description: 'Açıklama', product: 'Ürün' };
+      : language === 'ru'
+        ? { name: 'Имя и фамилия', phone: 'Телефон', description: 'Описание', product: 'Продукт' }
+        : { name: 'Ad Soyad', phone: 'Telefon No', description: 'Açıklama', product: 'Ürün' };
     const lines = [`${labels.name}: ${name.trim()}`, `${labels.phone}: ${phone.trim()}`, `${labels.description}: ${description.trim()}`];
     if (product) lines.push(`${labels.product}: ${product}`);
     const content = lines.join('\n');

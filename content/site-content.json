@@ -1219,12 +1219,32 @@
     {
       "id": "loading-arms",
       "title": {
-        "text": "7-Loading Arms",
+        "text": "8-Loading Arms",
         "source": "Products (3).docx:182"
       },
-      "items": [],
-      "titleTr": "7-Dolum Kolları",
-      "titleEn": "7-Loading Arms"
+      "items": [
+        {
+          "id": "loading-arms",
+          "titleTr": "Dolum Kolları",
+          "titleEn": "Loading Arms",
+          "tr": [
+            {
+              "text": "Akaryakıt tankeri üstten dolum kolu; benzin, motorin ve ısınma yakıtı gibi sıvı yakıtların, kara tankerlerine veya demiryolu vagonlarına, üst kısımlarındaki dolum bağlantıları aracılığıyla güvenli ve verimli bir şekilde aktarılmasını sağlamak üzere tasarlanmış, mafsallı bir boru sistemidir. Esnek ve mafsallı yapısı, terminal dolum tesislerinde kolay konumlandırma, sorunsuz çalışma ve güvenilir yakıt transferi imkânı tanır.",
+              "source": "User-provided product copy"
+            }
+          ],
+          "en": [
+            {
+              "text": "A fuel truck top loading arm is an articulated piping system designed to safely and efficiently transfer liquid fuels, such as gasoline, diesel, and heating oil, into road tankers or railcars through their top loading connections. Its flexible jointed structure allows easy positioning, smooth operation, and reliable fuel transfer at terminal loading facilities.",
+              "source": "User-provided product copy"
+            }
+          ],
+          "children": [],
+          "source": "User-provided product copy"
+        }
+      ],
+      "titleTr": "8-Dolum Kolları",
+      "titleEn": "8-Loading Arms"
     },
     {
       "id": "industrial-valves",
@@ -1270,7 +1290,75 @@
         "text": "9-Gas Scrubber Systems",
         "source": "Products (3).docx:189"
       },
-      "items": [],
+      "items": [
+        {
+          "id": "wet-scrubber-systems",
+          "titleTr": "Islak Gaz Yıkama Sistemleri",
+          "titleEn": "Wet Scrubber Systems",
+          "tr": [
+            {
+              "text": "Islak yıkayıcı (scrubber) sistemleri; endüstriyel süreçler sonucunda açığa çıkan gaz halindeki kirleticileri, buharları, kokuları, asidik gazları ve partikül maddeleri, bir sıvı faz ile doğrudan temas ettirerek gidermek üzere tasarlanmış hava kirliliği kontrol cihazlarıdır. Çalışma prensipleri, kirli gaz akışının su veya uygun bir kimyasal çözelti ile yoğun bir şekilde temas ettirilmesine dayanır. Çözünebilir veya kimyasal olarak reaktif kirleticiler gaz fazından sıvı faza aktarılırken; partikül maddeler ise damlacık çarpması, yapışma ve yıkama mekanizmalarıyla ortamdan uzaklaştırılır. Uygulama alanına ve süreç gereksinimlerine bağlı olarak; dolgulu kolonlar (packed-bed scrubbers), püskürtme kuleleri, Venturi yıkayıcılar ve çok aşamalı birleşik sistemler gibi farklı konfigürasyonlar kullanılabilir.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "Islak yıkayıcıların temel kullanım alanlarından biri, asidik ve aşındırıcı gazların giderilmesidir. HCl, HF, SO₂, SO₃, H₂S gibi bileşikler ve klor içeren bazı maddeler; su veya alkali çözeltiler kullanılarak absorbe edilebilir. Asidik gazların nötralizasyonunda, özellikle sodyum hidroksit (NaOH) gibi kostik çözeltiler yaygın olarak tercih edilir. Amonyak (NH₃) gibi bazik gazların giderilmesinde ise uygun asidik yıkama çözeltileri kullanılabilir. Süreç koşullarına bağlı olarak ıslak yıkayıcılar; uçucu organik bileşik (VOC) emisyonlarını, çözücü buharlarını, kokuya neden olan maddeleri ve suda çözünebilen bazı organik kirleticileri azaltmak için de kullanılabilir. Özellikle Venturi yıkayıcılar, ince partikül maddelerin ve aerosollerin giderilmesinde yüksek verimlilik sağlayabilir.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "Islak yıkayıcı sistemleri; kimya ve petrokimya tesislerinde, gübre üretim tesislerinde, rafinerilerde, metal yüzey işleme ve galvanizleme hatlarında, asit üretim ve depolama tesislerinde, atık yakma tesislerinde, ilaç ve özel kimyasal üretim tesislerinde, gıda işleme endüstrilerinde, koku giderme uygulamalarında, boya ve kaplama tesislerinde, madencilik ve mineral işleme tesislerinde ve çeşitli endüstriyel proses havalandırma sistemlerinde yaygın olarak kullanılır. Bu sistemler; kirletici konsantrasyonlarının değişkenlik gösterdiği, aşındırıcı gazların bulunduğu veya gaz ve partikül emisyonlarının bir arada olduğu durumlar için oldukça esnek bir çözüm sunar.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "Modern ıslak yıkayıcı sistemlerinin en önemli avantajlarından biri, gelişmiş otomasyon ve süreç kontrol teknolojileriyle uyumlu olmalarıdır. Sistem; gaz debisi, basınç farkı, sıvı seviyesi, devridaim debisi, pH değeri, iletkenlik, sıcaklık ve kimyasal dozaj miktarı gibi kritik işletim parametreleri üzerinden sürekli olarak izlenebilir ve otomatik olarak kontrol edilebilir. pH transmitterleri ve otomatik kimyasal dozaj pompaları aracılığıyla, yıkama sıvısının kimyasal dengesi istenen işletim aralığında tutulabilir.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "Diferansiyel basınç izleme sistemi, dolgu malzemesi ve damla tutucu (demister) bölümlerinde oluşabilecek kirlenme veya tıkanıklıkların erkenden tespit edilmesini sağlar. Ayrıca; düşük sirkülasyon debisi, yüksek işletim sıcaklığı, düşük tank seviyesi veya fan arızası gibi anormal çalışma koşullarında alarm ve kilitleme (interlock) fonksiyonları devreye girebilir. Bunun yanı sıra, PLC/DCS entegrasyonu; uzaktan izleme, gerçek zamanlı proses verisi toplama, eğilim analizi, alarm yönetimi ve bakım planlaması imkânı sunar.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "Islak gaz yıkama (wet scrubber) sistemleri; yüksek kirletici giderme verimlilikleri, farklı kirleticilere uyum sağlayabilme yetenekleri, kompakt tasarımları ve gelişmiş otomasyon kabiliyetleri nedeniyle çeşitli endüstrilerde yaygın olarak tercih edilir. Uygun absorbanın seçilmesi, dolgu veya nozul tasarımının optimize edilmesi, yeterli gaz-sıvı temas süresinin sağlanması ve kontrollü kimyasal dozajının sürdürülmesi yoluyla, sistemin genel performansı belirli proses gereksinimlerine göre en üst düzeye çıkarılabilir.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "Bununla birlikte; kullanılmış yıkama sıvısının arıtılması ve bertarafı, korozyona karşı koruma, blöf (tasfiye) yönetimi ve uygun yapı malzemelerinin seçimi gibi tasarım hususlarının dikkatle ele alınması gerekir. Dolayısıyla, bir ıslak gaz yıkama sistemi yalnızca bir gaz temizleme cihazı olarak değil; kimyasal dozajlama, sıvı sirkülasyonu, emisyon kontrolü ve proses otomasyonunu bir araya getiren bütünleşik bir çevresel kontrol sistemi olarak değerlendirilmelidir.",
+              "source": "User-provided product copy"
+            }
+          ],
+          "en": [
+            {
+              "text": "Wet scrubber systems are air pollution control devices designed to remove gaseous pollutants, vapors, odors, acid gases, and particulate matter generated by industrial processes through direct contact with a liquid phase. Their operating principle is based on bringing the contaminated gas stream into intensive contact with water or a suitable chemical solution. Soluble or chemically reactive pollutants are transferred from the gas phase into the liquid phase, while particulate matter is removed through droplet impaction, adhesion, and washing mechanisms. Depending on the application and process requirements, different configurations can be used, including packed-bed scrubbers, spray towers, Venturi scrubbers, and multi-stage combined systems.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "One of the major applications of wet scrubbers is the removal of acidic and corrosive gases. Compounds such as HCl, HF, SO₂, SO₃, H₂S, and certain chlorine-containing compounds can be absorbed using water or alkaline solutions. Caustic solutions, particularly sodium hydroxide (NaOH), are widely used for the neutralization of acidic gases. For the removal of basic gases such as ammonia (NH₃), suitable acidic scrubbing solutions may be preferred. Depending on the process conditions, wet scrubbers can also be used to reduce VOC emissions, solvent vapors, odor-causing compounds, and certain water-soluble organic pollutants. Venturi scrubbers, in particular, can achieve high removal efficiencies for fine particulate matter and aerosols.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "Wet scrubber systems are widely used in chemical and petrochemical plants, fertilizer production facilities, refineries, metal surface treatment and galvanizing lines, acid production and storage facilities, waste incineration plants, pharmaceutical and specialty chemical manufacturing facilities, food processing industries, odor control applications, paint and coating plants, mining and mineral processing facilities, as well as various industrial process ventilation systems. They offer a particularly flexible solution for applications involving fluctuating pollutant concentrations, corrosive gases, or combined gaseous and particulate emissions.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "A key advantage of modern wet scrubber systems is their compatibility with advanced automation and process control technologies. The system can be continuously monitored and automatically controlled through critical operating parameters such as gas flow rate, differential pressure, liquid level, recirculation flow rate, pH, conductivity, temperature, and chemical dosing rate. By means of pH transmitters and automatic chemical dosing pumps, the chemical balance of the scrubbing liquid can be maintained within the required operating range.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "Differential pressure monitoring enables early detection of potential fouling or blockage in the packing material and demister sections. Alarm and interlock functions can also be activated in response to abnormal operating conditions, such as low recirculation flow, high operating temperature, low tank level, or fan failure. Furthermore, PLC/DCS integration enables remote monitoring, real-time process data acquisition, trend analysis, alarm management, and maintenance planning.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "Wet scrubber systems are widely preferred across various industries due to their high pollutant removal efficiency, adaptability to different contaminants, compact design, and advanced automation capabilities. By selecting the appropriate absorbent, optimizing packing or nozzle design, ensuring sufficient gas-liquid contact time, and maintaining controlled chemical dosing, overall system performance can be optimized according to specific process requirements.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "However, certain design considerations must be carefully addressed, including the treatment and disposal of spent scrubbing liquid, corrosion protection, blowdown management, and the selection of suitable construction materials. Therefore, a wet scrubber should not be considered merely as a gas cleaning device, but rather as an integrated environmental control system combining chemical dosing, liquid recirculation, emission control, and process automation.",
+              "source": "User-provided product copy"
+            }
+          ],
+          "children": [],
+          "source": "User-provided product copy"
+        }
+      ],
       "titleTr": "9-Gaz Yıkama",
       "titleEn": "9-Gas Scrubber Systems"
     },
