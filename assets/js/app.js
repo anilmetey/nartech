@@ -29,6 +29,7 @@
   };
   const updateLanguageUrl = language => {
     if (!['http:', 'https:'].includes(window.location.protocol)) return;
+    if (!/(^|\.)nartech\.com\.tr$/i.test(window.location.hostname)) return;
     const url = new URL(window.location.href);
     let pathname = url.pathname.replace(/^\/(?:en|ru)(?=\/|$)/i, '') || '/';
     if (pathname.toLowerCase() === '/index.html' || pathname.toLowerCase() === '/index') pathname = '/';
