@@ -511,8 +511,8 @@ def branch_for(obj: dict, prefix: str, code="") -> str:
 # Homepage proof strip
 home_proof_items=[
     ("MÜHENDİSLİK DENEYİMİ","ENGINEERING EXPERIENCE","10+ Yıl","10+ Years","Sektörel Mühendislik Deneyimi","Industrial Engineering Experience"),
-    ("ULUSLARARASI STANDARTLAR","INTERNATIONAL STANDARDS","API & EN","API & EN","API 6D, 600, 650, 2000, EN ISO 16852 Uyumu","API 6D, 600, 650, 2000, EN ISO 16852 Compliance"),
-    ("EMNİYET & YANGIN SERTİFİKASYONU","SAFETY & FIRE CERTIFICATION","ATEX & FM / UL","ATEX & FM / UL","Ex-Proof Ekipmanlar & NFPA 11 Yangın Koruma Sistemleri","Ex-Proof Equipment & NFPA 11 Fire Protection Systems"),
+    ("ULUSLARARASI STANDARTLAR","INTERNATIONAL STANDARDS","API & EN","API & EN","API 600, 650, 2000, EN ISO 16852 Uyumu","API 600, 650, 2000, EN ISO 16852 Compliance"),
+    ("EMNİYET & YANGIN SERTİFİKASYONU","SAFETY & FIRE CERTIFICATION","ATEX & FM / UL","ATEX & FM / UL","Ex-Proof Ekipmanlar & NFPA 11 Yangın Koruma","Ex-Proof Equipment & NFPA 11 Fire Protection"),
     ("PROJE & ŞARTNAME UYUMU","PROJECT SPECIFICATIONS","Özel Tasarım","Tailored Products","Müşteri şartnamelerine göre","To client specifications"),
 ]
 home_proof_cards=[]

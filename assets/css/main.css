@@ -2737,9 +2737,20 @@ a.product-card:is([href$="/products/pigs"], [href$="/products/pigs.html"]) .prod
   }
 }
 
-/* The quote keeps the original site's last-paragraph styling. */
+/* Give the closing quote the full text-column width. */
 .home-what-intro-copy p.home-partner-quote {
+  max-width: none;
   text-align: left;
+}
+@media (min-width: 1024px) {
+  .home-proof-item { padding-inline: 12px; }
+  .home-proof-detail { font-size: clamp(10.5px, 0.98vw, 12px); }
+  .home-what-intro-copy p.home-partner-quote {
+    font-size: clamp(13px, 1.15vw, 14.5px);
+  }
+  html[data-language="ru"] .home-what-intro-copy p.home-partner-quote {
+    font-size: clamp(12px, 1vw, 12.5px);
+  }
 }
 
 /* About Us: taller balanced media beside expanded 4-paragraph intro */
@@ -2841,32 +2852,56 @@ a.product-card:is([href$="/products/pigs"], [href$="/products/pigs.html"]) .prod
   }
 }
 
-/* What We Do: revised copy uses the original heading, width, spacing and card styling. */
+/* What We Do: open service-style rows with bullet headings, not cards. */
 .capabilities-stack {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  display: block;
 }
 .capabilities-item {
   min-width: 0;
-  min-height: 184px;
-  padding: clamp(22px, 2.6vw, 32px);
-  border: 1px solid var(--line);
-  border-top: 3px solid #a8c8b4;
-  border-radius: 10px;
-  background: linear-gradient(145deg, #fff, #f8faf8);
-  box-shadow: 0 8px 24px rgba(24,58,39,.055);
+  border-bottom: 1px solid var(--line);
 }
-/* Keep the paired card layout; the seventh capability has two paragraphs. */
-.capabilities-item:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
+.capabilities-item > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 6px;
+  cursor: pointer;
+  color: var(--green);
+  list-style: none;
+}
+.capabilities-item > summary::-webkit-details-marker { display: none; }
+.capabilities-item > summary::before {
+  content: "";
+  flex: 0 0 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6b9c7b;
+}
+.capabilities-item > summary::after {
+  content: "+";
+  flex: 0 0 18px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 450;
+}
+.capabilities-item[open] > summary::after {
+  content: "−";
+}
+.capabilities-item > summary:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
 }
 .capabilities-item h3 {
-  margin: 0 0 8px;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
   color: var(--green);
   font-size: clamp(17px, 1.4vw, 19.5px);
   font-weight: 700;
   line-height: 1.35;
+}
+.capabilities-body {
+  padding: 0 32px 20px 25px;
 }
 .capabilities-item p {
   margin: 0 0 10px;
@@ -2878,17 +2913,12 @@ a.product-card:is([href$="/products/pigs"], [href$="/products/pigs.html"]) .prod
   margin-bottom: 0;
 }
 @media (max-width: 620px) {
-  .capabilities-stack {
-    grid-template-columns: 1fr;
+  .capabilities-item > summary {
+    padding: 15px 2px;
     gap: 10px;
   }
-  .capabilities-item {
-    min-height: 0;
-    border-top: 1px solid var(--line);
-    border-left: 3px solid #a8c8b4;
-    border-radius: 9px;
-    padding: 19px 18px;
-    box-shadow: 0 5px 16px rgba(24,58,39,.045);
+  .capabilities-body {
+    padding: 0 18px 17px 19px;
   }
 }
 

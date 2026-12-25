@@ -173,3 +173,10 @@ Object.assign(window.nartechRussianParagraphs, {
   "NarTech works with carefully selected and qualified manufacturers whose quality management systems, manufacturing capabilities, and product certifications align with the technical and regulatory requirements of each project.": "NarTech сотрудничает с тщательно отобранными квалифицированными производителями, чьи системы менеджмента качества, производственные возможности и сертификация продукции полностью соответствуют техническим и нормативным требованиям каждого проекта.",
   "We place particular emphasis on manufacturing traceability, technical documentation, quality assurance, and compliance with applicable international codes and standards.": "Мы уделяем особое внимание производственной прослеживаемости, технической документации, контролю качества и строгому соблюдению применимых международных норм и стандартов."
 });
+
+// Short homepage indicator labels.
+Object.assign(window.nartechRussianTranslations, {
+  "API 600, 650, 2000, EN ISO 16852 Compliance": "Соответствие API 600, 650, 2000, EN ISO 16852",
+  "Ex-Proof Equipment &amp; NFPA 11 Fire Protection": "Ex-оборудование и пожарозащита NFPA 11",
+  "Ex-Proof Equipment & NFPA 11 Fire Protection": "Ex-оборудование и пожарозащита NFPA 11"
+});
