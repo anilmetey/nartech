@@ -2844,16 +2844,22 @@ a.product-card:is([href$="/products/pigs"], [href$="/products/pigs.html"]) .prod
 /* What We Do: revised copy uses the original heading, width, spacing and card styling. */
 .capabilities-stack {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
 }
 .capabilities-item {
   min-width: 0;
+  min-height: 184px;
   padding: clamp(22px, 2.6vw, 32px);
   border: 1px solid var(--line);
   border-top: 3px solid #a8c8b4;
   border-radius: 10px;
   background: linear-gradient(145deg, #fff, #f8faf8);
   box-shadow: 0 8px 24px rgba(24,58,39,.055);
+}
+/* Keep the paired card layout; the seventh capability has two paragraphs. */
+.capabilities-item:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
 }
 .capabilities-item h3 {
   margin: 0 0 8px;
@@ -2873,9 +2879,11 @@ a.product-card:is([href$="/products/pigs"], [href$="/products/pigs.html"]) .prod
 }
 @media (max-width: 620px) {
   .capabilities-stack {
+    grid-template-columns: 1fr;
     gap: 10px;
   }
   .capabilities-item {
+    min-height: 0;
     border-top: 1px solid var(--line);
     border-left: 3px solid #a8c8b4;
     border-radius: 9px;
