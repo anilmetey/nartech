@@ -1,0 +1,30 @@
+RewriteEngine On
+
+# Canonical language home pages and legacy HTML URLs.
+RewriteCond %{THE_REQUEST} \s/+en/index\.html(?:[?\s]) [NC]
+RewriteRule ^en/index\.html$ /en/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+ru/index\.html(?:[?\s]) [NC]
+RewriteRule ^ru/index\.html$ /ru/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+RewriteRule ^index\.html$ / [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+en/(.+)\.html(?:[?\s]) [NC]
+RewriteRule ^en/(.+)\.html$ /en/$1 [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+ru/(.+)\.html(?:[?\s]) [NC]
+RewriteRule ^ru/(.+)\.html$ /ru/$1 [R=301,L]
+RewriteCond %{THE_REQUEST} \s/+(.+)\.html(?:[?\s]) [NC]
+RewriteRule ^(.+)\.html$ /$1 [R=301,L]
+
+# Locale prefixes select the matching language while serving the same static files.
+RewriteRule ^(en|ru)$ /$1/ [R=301,L]
+RewriteRule ^(en|ru)/$ index.html [L]
+RewriteRule ^(en|ru)/products/?$ /$1/categories/storage-tank-equipments [R=302,L,NC]
+RewriteRule ^(en|ru)/(about|what-we-do|services|contact|calculator|career|faq)/?$ $2.html [L,NC]
+RewriteRule ^(en|ru)/(.*)$ $2 [L]
+
+# Products opens the first category in the catalog.
+RewriteRule ^products/?$ /categories/storage-tank-equipments [R=302,L,NC]
+
+# Resolve extensionless page paths to their static HTML files.
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^([^.]+?)/?$ $1.html [L]

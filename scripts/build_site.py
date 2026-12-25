@@ -92,7 +92,6 @@ PRODUCT_TURKISH = {
     121: "5-Yüzer Emiş Üniteleri",
     122: "Yüzer Emiş Ünitesi, depolama tanklarında sıvıyı en temiz yüzey seviyesinden çekmek için tasarlanmış bir sistemdir; özellikle havacılık yakıtları ve kimyasallarda kullanılır. En temiz ürünün üst seviyeden alınmasını sağlayarak tankın dibinde biriken su, tortu ve çamurun pompalanmasını önler.",
     123: "A Boru Tipi Yüzer Emiş Ünitesi",
-    124: "B Hortum Tipi Yüzer Emiş Ünitesi",
     125: "C Yağ Sıyırıcı",
     126: "6-Geri Sarmalı Topraklama Kablosu",
     127: "ATEX sertifikalı Geri Sarmalı Topraklama Makarası (RGR), API standartlarına uygun olarak yüzer tavanlı tanklardaki statik elektriği güvenli biçimde boşaltmak için tasarlanmıştır. Yüzer tavan ile tank gövdesi arasında doğrudan elektrik bağlantısı kurar; yıldırım sırasında akımın ve biriken yüklerin hızla toprağa iletilmesini sağlar.",
@@ -110,6 +109,8 @@ def ref(index: int) -> dict:
     return {"text": product_text[index], "source": f"Products (3).docx:{product_lines[index]}"}
 
 def localized_ref(index: int, language: str) -> dict:
+    if isinstance(index, dict):
+        return dict(index)
     entry = ref(index)
     if language == "tr" and index in PRODUCT_TURKISH:
         entry["text"] = PRODUCT_TURKISH[index]
@@ -141,6 +142,7 @@ def item(id, title_tr=None, title_en=None, tr=None, en=None, children=None, src=
 # The category order and all product wording come from Products (3).docx.
 pvrv = item("pressure-vacuum-relief-valve", 2, 7, [3, 4, 5, 6], [8, 9, 10, 11], src=1)
 pvrv["navTitleEn"] = text_at_product_line(2)
+pvrv["listingAliases"] = [{"titleTr": "Hat Arası Basınç Vakum Ventili", "titleEn": "Pipe Away Pressure Vacuum Relief Valve", "image": "pressure-vacuum-relief-valve-pipe-away.jpg"}]
 inline = item("inline-flame-arrester", 13, 19, [14, 15, 16, 17, 18], [20, 21, 22, 23, 24], src=12)
 inline["navTitleEn"] = text_at_product_line(21)
 endline = item("end-line-flame-arrester", 26, 31, [27, 28, 29, 30], [32, 33, 34, 35], src=25)
@@ -169,13 +171,12 @@ floating_children[3]["titleEn"] = "HDPE Seal"
 floating_roofs = item("internal-floating-roofs-and-seals", 57, None, [], [], floating_children, 56)
 floating_roofs["titleTr"] = "İç Yüzer Tavanlar ve Fitiller"
 floating_roofs["titleEn"] = "f-Internal Floating Roofs and Seals"
-floating_suction_overview = item("floating-suction-unit", "Yüzer Emiş Ünitesi", "Floating Suction Unit", [122], [122], src=122)
-floating_suction_children = [
-    floating_suction_overview,
-    item("pipe-type-floating-suction-unit", 123, 123, [], [], src=122),
-    item("hose-type-floating-suction-unit", 124, 124, [], [], src=123),
-    item("oil-skimmer", 125, 125, [], [], src=124),
-]
+floating_suction_overview = item("floating-suction-unit", "Yüzer Emiş Ünitesi", "Floating Suction Unit", [], [], src="User-provided product copy")
+floating_suction_overview["tr"] = [{"text": "Yüzer Emiş Ünitesi (Floating Suction Unit) özellikle havacılık yakıtı, petrol ve kimyasal madde uygulamalarında, depolama tanklarının en üst ve dolayısıyla en temiz seviyesinden sıvı çekmek üzere tasarlanmıştır. Sıvı yüzeyini sürekli olarak takip ederek, tankın tabanında biriken su, tortu ve çamurun sisteme girişini en aza indirirken, yüksek kaliteli ürünün çekilmesini sağlar.", "source": "User-provided product copy"}]
+floating_suction_overview["en"] = [{"text": "A Floating Suction Unit, including pipe-type designs, is engineered to withdraw liquid from the cleanest upper level of storage tanks, particularly in aviation fuel, petroleum, and chemical applications. By continuously following the liquid surface, it ensures high-quality product withdrawal while minimizing the intake of water, sediment, and sludge accumulated at the bottom of the tank.", "source": "User-provided product copy"}]
+oil_skimmer = item("oil-skimmer", "Yağ Sıyırıcı", "Oil Skimmer", [], [], src="User-provided product copy")
+oil_skimmer["tr"] = [{"text": "Petrol sıyırıcı (oil skimmer), sudaki yüzen yağı, gresi ve petrol ürünlerini ayırıp toplamak üzere tasarlanmış mekanik bir cihazdır. Bu cihaz, yağın sudan daha düşük yoğunluğa sahip olmasından yararlanarak çalışır.", "source": "User-provided product copy"}]
+oil_skimmer["en"] = [{"text": "An Oil Skimmer is a mechanical device designed to separate and collect floating oil, grease, and petroleum products from water. It operates by taking advantage of the lower density of oil compared to water.", "source": "User-provided product copy"}]
 rgr_item = item("retractable-grounding-reel", "Geri Sarmalı Topraklama Makarası (RGR)", "Retractable Grounding Reel (RGR)", [127], [127], src=126)
 
 fire_items = [
@@ -244,8 +245,22 @@ high_velocity_item["en"] = [{
     "text": "Providing superior protection even under the most demanding operational conditions, High-Velocity Pressure and Vacuum Valves safeguard your system against the risks of overpressure and vacuum. Specifically developed for cargo ship loading and unloading operations, this advanced system flawlessly manages rapid pressure fluctuations and vapor transfer, ensuring the maximum safety and structural integrity of your cargo tanks during dynamic marine transfers.",
     "source": "User-provided product copy",
 }]
+ball_valve_item = item(
+    "ball-valves", "Küresel Vanalar", "Ball Valves",
+    [
+        {"text": "Küresel vana, dönen küresel bir top içinden sıvı akışını kontrol eden çeyrek dönüşlü bir vanadır. 90 derecelik çalışma açısı, hızlı kapanma, güvenilir sızdırmazlık ve uzun ömürlü performans sağlar.", "source": "Product page copy"},
+        {"text": "Küresel vanalar, hem dişli hem de flanşlı bağlantı seçenekleriyle sunulmakta olup, farklı boru tesisatı sistemleri ve uygulama gereksinimleri için esnek montaj imkânları sağlar.", "source": "User-provided product copy"},
+        {"text": "<strong>Uygulama Alanları:</strong> Petrol ve gaz, kimya, su arıtma ve imalat boru hatları dahil olmak üzere endüstriyel ve proses tesislerinde yaygın olarak kullanılır.", "source": "Product page copy"},
+    ],
+    [
+        {"text": "A ball valve is a quarter-turn valve that controls fluid flow through a rotating spherical ball. Its 90-degree operation provides quick shut-off, reliable sealing, and long-lasting performance.", "source": "Product page copy"},
+        {"text": "Ball Valves are available with both threaded and flanged connections, offering flexible installation options for different piping systems and application requirements.", "source": "User-provided product copy"},
+        {"text": "<strong>Applications:</strong> Widely used in industrial and process plants, including oil &amp; gas, chemical, water treatment, and manufacturing pipelines.", "source": "Product page copy"},
+    ],
+    src=129,
+)
 valve_items = [
-    item("ball-valves", "Küresel Vanalar", "Ball Valves", [], [], src=129),
+    ball_valve_item,
     item("gate-valves", "Sürgülü Vanalar", "Gate Valves", [], [], src=130),
     item("butterfly-valves", "Kelebek Vanalar", "Butterfly Valves", [], [], src=131),
 ]
@@ -268,15 +283,14 @@ wet_scrubber_item["tr"] = [{'text': 'Islak yıkayıcı (scrubber) sistemleri; en
 wet_scrubber_item["en"] = [{'text': 'Wet scrubber systems are air pollution control devices designed to remove gaseous pollutants, vapors, odors, acid gases, and particulate matter generated by industrial processes through direct contact with a liquid phase. Their operating principle is based on bringing the contaminated gas stream into intensive contact with water or a suitable chemical solution. Soluble or chemically reactive pollutants are transferred from the gas phase into the liquid phase, while particulate matter is removed through droplet impaction, adhesion, and washing mechanisms. Depending on the application and process requirements, different configurations can be used, including packed-bed scrubbers, spray towers, Venturi scrubbers, and multi-stage combined systems.', 'source': 'User-provided product copy'}, {'text': 'One of the major applications of wet scrubbers is the removal of acidic and corrosive gases. Compounds such as HCl, HF, SO₂, SO₃, H₂S, and certain chlorine-containing compounds can be absorbed using water or alkaline solutions. Caustic solutions, particularly sodium hydroxide (NaOH), are widely used for the neutralization of acidic gases. For the removal of basic gases such as ammonia (NH₃), suitable acidic scrubbing solutions may be preferred. Depending on the process conditions, wet scrubbers can also be used to reduce VOC emissions, solvent vapors, odor-causing compounds, and certain water-soluble organic pollutants. Venturi scrubbers, in particular, can achieve high removal efficiencies for fine particulate matter and aerosols.', 'source': 'User-provided product copy'}, {'text': 'Wet scrubber systems are widely used in chemical and petrochemical plants, fertilizer production facilities, refineries, metal surface treatment and galvanizing lines, acid production and storage facilities, waste incineration plants, pharmaceutical and specialty chemical manufacturing facilities, food processing industries, odor control applications, paint and coating plants, mining and mineral processing facilities, as well as various industrial process ventilation systems. They offer a particularly flexible solution for applications involving fluctuating pollutant concentrations, corrosive gases, or combined gaseous and particulate emissions.', 'source': 'User-provided product copy'}, {'text': 'A key advantage of modern wet scrubber systems is their compatibility with advanced automation and process control technologies. The system can be continuously monitored and automatically controlled through critical operating parameters such as gas flow rate, differential pressure, liquid level, recirculation flow rate, pH, conductivity, temperature, and chemical dosing rate. By means of pH transmitters and automatic chemical dosing pumps, the chemical balance of the scrubbing liquid can be maintained within the required operating range.', 'source': 'User-provided product copy'}, {'text': 'Differential pressure monitoring enables early detection of potential fouling or blockage in the packing material and demister sections. Alarm and interlock functions can also be activated in response to abnormal operating conditions, such as low recirculation flow, high operating temperature, low tank level, or fan failure. Furthermore, PLC/DCS integration enables remote monitoring, real-time process data acquisition, trend analysis, alarm management, and maintenance planning.', 'source': 'User-provided product copy'}, {'text': 'Wet scrubber systems are widely preferred across various industries due to their high pollutant removal efficiency, adaptability to different contaminants, compact design, and advanced automation capabilities. By selecting the appropriate absorbent, optimizing packing or nozzle design, ensuring sufficient gas-liquid contact time, and maintaining controlled chemical dosing, overall system performance can be optimized according to specific process requirements.', 'source': 'User-provided product copy'}, {'text': 'However, certain design considerations must be carefully addressed, including the treatment and disposal of spent scrubbing liquid, corrosion protection, blowdown management, and the selection of suitable construction materials. Therefore, a wet scrubber should not be considered merely as a gas cleaning device, but rather as an integrated environmental control system combining chemical dosing, liquid recirculation, emission control, and process automation.', 'source': 'User-provided product copy'}]
 
 categories = [
-    {"id":"storage-tank-equipments", "title":ref(0), "items":[high_velocity_item, trv_item, pvrv, inline, endline, emergency, gauge, floating_roofs]},
+    {"id":"storage-tank-equipments", "title":ref(0), "items":[high_velocity_item, trv_item, pvrv, inline, endline, emergency, gauge, floating_suction_overview, oil_skimmer, floating_roofs]},
+    {"id":"industrial-valves", "title":ref(129), "items":valve_items},
     {"id":"fire-fighting-equipments", "title":ref(84), "items":fire_items},
     {"id":"pig-cleaning-equipments", "title":{"text": "3-Pig Signaller & Pigs", "source": "Products (3).docx:157"}, "items":[
-        pig_signallers, pigs_branch]},
+            pig_signallers, pigs_branch]},
     {"id":"industrial-silencers", "title":ref(119), "items":[vent_silencer]},
-    {"id":"floatin-suction-units", "title":{"text":"5-Floating Suction Units","source":"Products (3).docx:173"}, "items":floating_suction_children},
     {"id":"retractable-grounding-cable", "title":ref(126), "items":[rgr_item]},
     {"id":"loading-arms", "title":{"text":"8-Loading Arms","source":"Products (3).docx:182"}, "items":[item("loading-arms", "Dolum Kolları", "Loading Arms", [{"text":"Akaryakıt tankeri üstten dolum kolu; benzin, motorin ve ısınma yakıtı gibi sıvı yakıtların, kara tankerlerine veya demiryolu vagonlarına, üst kısımlarındaki dolum bağlantıları aracılığıyla güvenli ve verimli bir şekilde aktarılmasını sağlamak üzere tasarlanmış, mafsallı bir boru sistemidir. Esnek ve mafsallı yapısı, terminal dolum tesislerinde kolay konumlandırma, sorunsuz çalışma ve güvenilir yakıt transferi imkânı tanır.", "source":"User-provided product copy"}], [{"text":"A fuel truck top loading arm is an articulated piping system designed to safely and efficiently transfer liquid fuels, such as gasoline, diesel, and heating oil, into road tankers or railcars through their top loading connections. Its flexible jointed structure allows easy positioning, smooth operation, and reliable fuel transfer at terminal loading facilities.", "source":"User-provided product copy"}], src="User-provided product copy")]},
-    {"id":"industrial-valves", "title":ref(129), "items":valve_items},
     {"id":"gas-scrubber-systems", "title":ref(133), "items":[wet_scrubber_item]},
     {"id":"seperators", "title":ref(134), "items":[]},
     {"id":"spare-parts-for-refineries", "title":{"text":"11-Spare Part for Refineries & Tank Terminals","source":"Mahmut Tunaz: 2026-11-04"}, "items":[], "descriptionTr":[{"text":"Tank terminalleri, rafineriler, petrol ve gaz boru hatları ve offshore platformların operasyonel sürekliliği için kritik önem taşıyan mekanik, enstrümantasyon, conta ve hardware grubu yedek parçalarını güvenle tedarik ediyoruz. Sektörün zorlu koşullarına tam uyumlu, uluslararası standartlardaki ürün çözümlerimizle tesislerinizin kesintisiz ve güvenli çalışmasını sağlıyoruz.","source":"Mahmut Tunaz: 2026-11-04"}], "descriptionEn":[{"text":"We reliably supply the mechanical, instrumentation, gasket, and hardware group spare parts that are critical for the operational continuity of tank terminals, refineries, oil & gas pipelines, and offshore platforms. With our product solutions that fully comply with the industry's demanding conditions and international standards, we ensure your facilities operate continuously and safely.","source":"Mahmut Tunaz: 2026-11-04"}]},
@@ -284,18 +298,21 @@ categories = [
     {"id":"rupture-disc", "title":{"text":"13-Rupture Disc","source":"User-provided product copy"}, "items":[rupture_disc_item]},
 ]
 category_titles_tr=[
-    "1-Depolama Tankı Ekipmanları", "2-Yangın Söndürme", "3-Pig Sinyal Vericileri & Pigler",
-    "4-Susturucular", "5-Yüzer Emiş", "6-Topraklama RGR", "7-Dolum Kolları",
-    "8-Vanalar", "9-Gaz Yıkama", "10-Seperatörler", "11-Rafineri ve Tank Terminali Yedek Parça",
-    "12-Denge Tankı Membranı", "13-Patlama Diski",
+    "1-Depolama Tankı Ekipmanları (ATEX Sertifikalı)", "2-Vanalar", "3-Yangın Söndürme (FM / UL Onaylı)",
+    "4-Pig Sinyal Vericileri & Pigler", "5-Susturucular", "6-Topraklama RGR", "7-Dolum Kolları",
+    "8-Gaz Yıkama", "9-Seperatörler", "10-Rafineri ve Tank Terminali Yedek Parça",
+    "11-Denge Tankı Membranı", "12-Patlama Diski",
 ]
-for category,title_tr in zip(categories,category_titles_tr):
+category_titles_en=[
+    "1-Storage Tank Equipments (ATEX Certified)", "2-Industrial Valves", "3-Fire Fighting Equipments (FM / UL Approved)",
+    "4-Pig Signaller & Pigs", "5-Industrial Silencers", "6-Retractable Grounding Cable", "7-Loading Arms",
+    "8-Gas Scrubber Systems", "9-Seperators", "10-Spare Part for Refineries & Tank Terminals",
+    "11-Surge Vessel Bladder", "12-Rupture Disc",
+]
+for category,title_tr,title_en in zip(categories,category_titles_tr,category_titles_en):
     category["titleTr"]=title_tr
-    category["titleEn"]=category["title"]["text"]
-    category["titleEn"] = category["titleEn"].removeprefix("-")
-categories[1]["titleTr"] = "2-Yangın Söndürme (ATEX & FM / UL Onaylı)"
-categories[1]["titleEn"] = "2-Fire Fighting Equipments (ATEX & FM / UL Approved)"
-categories[1]["title"]["text"] = categories[1]["titleEn"]
+    category["titleEn"]=title_en
+    category["title"]["text"]=title_en
 
 def remove_product_letter_prefix(nodes):
     for node in nodes:
@@ -325,10 +342,14 @@ ABOUT_ENGLISH_OVERRIDE = {
     11: "Our commitment is simple: delivering the right product, the right solution, at the right time.",
 }
 
+WHAT_WE_DO_TURKISH_OVERRIDE = {
+    4: "ISO sertifikalarına sahip, ürünlerinin ilgili uluslararası standartlara uygunluğunu güvence altına alan nitelikli üreticilerle çalışıyoruz. Tedarikçilerimizi, teknik uzmanlıklarını ve üretim kapasitelerini göz önünde bulundurarak özenle seçiyoruz.",
+}
+
 WHAT_WE_DO_ENGLISH_OVERRIDE = {
     7: "Based on our clients' technical requirements, project needs, and project specifications, we design, develop, and deliver the most suitable products and solutions.",
     8: "Combining deep engineering expertise, technical know-how, and international partnerships, we deliver dependable and efficient solutions tailored to the specific requirements of every project.",
-    9: "To us, the right product does more than meet technical specifications. It brings together safety, performance, operational efficiency, and long-term value.",
+    9: "We work with qualified manufacturers holding ISO certifications and ensuring their products comply with relevant international standards. We carefully select our suppliers based on their technical expertise & manufacturing capabilities.",
 }
 
 WHAT_WE_DO_ADDITIONS = {
@@ -357,7 +378,7 @@ content = {
         {"text":"Combining deep engineering expertise, technical know-how, and international partnerships, we deliver dependable and efficient solutions tailored to the specific requirements of every project.","source":"Mahmut Tunaz: 2026-11-08"},
         {"text":"To us, the right product does more than meet technical specifications. It brings together safety, performance, operational efficiency, and long-term value.","source":"Mahmut Tunaz: 2026-11-08"}
     ]},
-    "whatWeDo":{"titleTr":what_we_do[0],"paragraphsTr":[{"text":what_we_do[i],"source":f"What We Do (1).docx:{what_we_do_lines[i]}"} for i in range(1,5)],"titleEn":"The Right Engineering & The Right Products","paragraphsEn":[{"text":WHAT_WE_DO_ENGLISH_OVERRIDE.get(i, what_we_do[i]),"source":f"What We Do (1).docx:{what_we_do_lines[i]}"} for i in range(6,10)]},
+    "whatWeDo":{"titleTr":what_we_do[0],"paragraphsTr":[{"text":WHAT_WE_DO_TURKISH_OVERRIDE.get(i, what_we_do[i]),"source":"Mahmut Tunaz: 2026-11-30" if i == 4 else f"What We Do (1).docx:{what_we_do_lines[i]}"} for i in range(1,5)],"titleEn":"The Right Engineering & The Right Products","paragraphsEn":[{"text":WHAT_WE_DO_ENGLISH_OVERRIDE.get(i, what_we_do[i]),"source":"Mahmut Tunaz: 2026-11-30" if i == 9 else f"What We Do (1).docx:{what_we_do_lines[i]}"} for i in range(6,10)]},
     "services":{
         "titleTr":services[0],
         "titleEn":"FIELD SUPERVISION SERVICE",
@@ -390,8 +411,8 @@ def esc(value) -> str:
 
 def nav(prefix: str, current: str) -> str:
     entries = [
-        ("about","about.html","Hakkımızda","Who We Are"),
         ("what-we-do","what-we-do.html","Ne Yapıyoruz","What We Do"),
+        ("about","about.html","Hakkımızda","About Us"),
         ("products","products.html","Ürünler","Products"),
         ("services","services.html","Hizmetler","Services"),
         ("calculator","calculator.html","Hesaplama","Calculation"),
@@ -409,8 +430,8 @@ def nav(prefix: str, current: str) -> str:
 def footer(prefix: str) -> str:
     entries = [
         ("index.html", "Ana Sayfa", "Home"),
-        ("about.html", "Hakkımızda", "Who We Are"),
         ("what-we-do.html", "Ne Yapıyoruz", "What We Do"),
+        ("about.html", "Hakkımızda", "About Us"),
         ("products.html", "Ürünler", "Products"),
         ("services.html", "Hizmetler", "Services"),
         ("calculator.html", "Hesaplama", "Calculation"),
@@ -425,8 +446,8 @@ def footer(prefix: str) -> str:
 </div></footer>'''
 
 def layout(title: str, body: str, current: str, prefix="", lang="tr", title_en=None) -> str:
-    css_version = "nartech-career-copy-layout-20261108-1"
-    js_version = "nartech-home-flow-20261105-1"
+    css_version = "nartech-header-20261127-1"
+    js_version = "nartech-nav-spacing-20261127-2"
     title_en = title_en or title
     return f'''<!doctype html>
 <html lang="{lang}" data-language="tr" data-title-tr="{esc(title)} | NarTech" data-title-en="{esc(title_en)} | NarTech">
@@ -490,8 +511,8 @@ def branch_for(obj: dict, prefix: str, code="") -> str:
 # Homepage proof strip
 home_proof_items=[
     ("MÜHENDİSLİK DENEYİMİ","ENGINEERING EXPERIENCE","10+ Yıl","10+ Years","Sektörel Mühendislik Deneyimi","Industrial Engineering Experience"),
-    ("ULUSLARARASI STANDARTLAR","INTERNATIONAL STANDARDS","API & EN","API & EN","API 650, 2000 ve EN ISO 16852 Uyumu","API 650, 2000 and EN ISO 16852 Compliance"),
-    ("EMNİYET & YANGIN SERTİFİKASYONU","SAFETY & FIRE CERTIFICATION","ATEX & FM / UL","ATEX & FM / UL","Patlayıcı Ortam ve Yangın Güvenliği","Explosive Atmosphere and Fire Safety"),
+    ("ULUSLARARASI STANDARTLAR","INTERNATIONAL STANDARDS","API & EN","API & EN","API 6D, 600, 650, 2000, EN ISO 16852 Uyumu","API 6D, 600, 650, 2000, EN ISO 16852 Compliance"),
+    ("EMNİYET & YANGIN SERTİFİKASYONU","SAFETY & FIRE CERTIFICATION","ATEX & FM / UL","ATEX & FM / UL","Ex-Proof Ekipmanlar & NFPA 11 Yangın Koruma Sistemleri","Ex-Proof Equipment & NFPA 11 Fire Protection Systems"),
     ("PROJE & ŞARTNAME UYUMU","PROJECT SPECIFICATIONS","Özel Tasarım","Tailored Products","Müşteri şartnamelerine göre","To client specifications"),
 ]
 home_proof_cards=[]
@@ -580,6 +601,8 @@ for n,cat in enumerate(categories,1):
             children.append(branch_for(obj,""))
         else:
             children.append(link_for(obj,""))
+        for alias in obj.get("listingAliases", []):
+            children.append(link_for({**alias, "id": obj["id"]}, ""))
     intro_tr=''.join(p_html(entry,"tr") for entry in cat.get("descriptionTr",[]))
     intro_en=''.join(p_html(entry,"en") for entry in cat.get("descriptionEn",[]))
     intro=f'<div class="lang-tr">{intro_tr}</div><div class="lang-en">{intro_en}</div>' if intro_tr or intro_en else ''
@@ -619,9 +642,9 @@ def localized_specs_table(rows):
 SPECS_TABLES = {
     "pressure-vacuum-relief-valve": '''<div class="product-specs-wrap"><h3 class="specs-heading"><span class="lang-tr">Teknik Özellikler</span><span class="lang-en">Technical Specifications</span></h3><table class="product-specs-table"><tbody><tr><th scope="row"><span class="lang-tr">Tip</span><span class="lang-en">Type</span></th><td><div class="lang-tr">Atmosferik ve Borulu Tip Basınç Vakum Emniyet Vanası (PVRV)</div><div class="lang-en">Atmospheric and Pipe-Away Type Pressure Vacuum Relief Valve (PVRV)</div></td></tr><tr><th scope="row"><span class="lang-tr">Çap</span><span class="lang-en">Size</span></th><td>2″ - 12″ / DN50 - DN300</td></tr><tr><th scope="row"><span class="lang-tr">Tasarım &amp; Test</span><span class="lang-en">Design &amp; Test</span></th><td>API 2000</td></tr><tr><th scope="row"><span class="lang-tr">Set Basınç &amp; Vakum Aralığı</span><span class="lang-en">Set Pressure &amp; Vacuum Range</span></th><td>+3.5 mbar / -2.5 mbar — +900 mbar / -900 mbar</td></tr><tr><th scope="row"><span class="lang-tr">Bağlantı</span><span class="lang-en">Connection</span></th><td>ASME B16.5 / DIN EN 1092-1</td></tr><tr><th scope="row"><span class="lang-tr">Malzeme</span><span class="lang-en">Materials</span></th><td><div class="lang-tr">Karbon Çelik, Alüminyum, Paslanmaz Çelik 304/304L, Paslanmaz Çelik 316/316L</div><div class="lang-en">Carbon Steel, Aluminium, Stainless Steel 304/304L, Stainless Steel 316/316L</div></td></tr><tr><th scope="row"><span class="lang-tr">Sertifikalar</span><span class="lang-en">Certifications</span></th><td><div class="lang-tr">2014/34/EU (ATEX Sertifikası), EN 10204 Tip 3.1 veya 2.2 Malzeme Sertifikası</div><div class="lang-en">2014/34/EU (ATEX Certificate), EN 10204 Type 3.1 or 2.2 Material Certificate</div></td></tr></tbody></table></div>''',
 
-    "inline-flame-arrester": '''<div class="product-specs-wrap"><h3 class="specs-heading"><span class="lang-tr">Teknik Özellikler</span><span class="lang-en">Technical Specifications</span></h3><table class="product-specs-table"><tbody><tr><th scope="row"><span class="lang-tr">Tip</span><span class="lang-en">Type</span></th><td><div class="lang-tr">Deflegrasyon ve Detonasyon Tipi Hat İçi Alev Kapanı</div><div class="lang-en">Deflagration and Detonation Type Inline Flame Arrester</div></td></tr><tr><th scope="row"><span class="lang-tr">Çap</span><span class="lang-en">Size</span></th><td>1″ - 24″ / DN 25 - DN 600</td></tr><tr><th scope="row"><span class="lang-tr">Tasarım &amp; Test</span><span class="lang-en">Design &amp; Test</span></th><td>EN ISO 16852</td></tr><tr><th scope="row"><span class="lang-tr">Bağlantı</span><span class="lang-en">Connection</span></th><td>ASME B16.5 / DIN EN 1092-1</td></tr><tr><th scope="row"><span class="lang-tr">Malzeme</span><span class="lang-en">Materials</span></th><td><div class="lang-tr">Karbon Çelik, Alüminyum, Paslanmaz Çelik 304/304L, Paslanmaz Çelik 316/316L</div><div class="lang-en">Carbon Steel, Aluminium, Stainless Steel 304/304L, Stainless Steel 316/316L</div></td></tr><tr><th scope="row"><span class="lang-tr">Sertifikalar</span><span class="lang-en">Certifications</span></th><td><div class="lang-tr">2014/34/EU (ATEX Sertifikası IIA &amp; IIB), EN 10204 Tip 3.1 veya 2.2 Malzeme Sertifikası</div><div class="lang-en">2014/34/EU (ATEX Certificate IIA &amp; IIB), EN 10204 Type 3.1 or 2.2 Material Certificate</div></td></tr><tr><th scope="row"><span class="lang-tr">Gaz Grubu</span><span class="lang-en">Gas Group</span></th><td>IIA, IIB</td></tr></tbody></table></div>''',
+    "inline-flame-arrester": '''<div class="product-specs-wrap"><h3 class="specs-heading"><span class="lang-tr">Teknik Özellikler</span><span class="lang-en">Technical Specifications</span></h3><table class="product-specs-table"><tbody><tr><th scope="row"><span class="lang-tr">Tip</span><span class="lang-en">Type</span></th><td><div class="lang-tr">Hat Sonu Alev Tutucu</div><div class="lang-en">End of Line Flame Arrester</div></td></tr><tr><th scope="row"><span class="lang-tr">Çap</span><span class="lang-en">Size</span></th><td>1″ - 24″ / DN 25 - DN 600</td></tr><tr><th scope="row"><span class="lang-tr">Tasarım &amp; Test</span><span class="lang-en">Design &amp; Test</span></th><td>EN ISO 16852</td></tr><tr><th scope="row"><span class="lang-tr">Bağlantı</span><span class="lang-en">Connection</span></th><td>ASME B16.5 / DIN EN 1092-1</td></tr><tr><th scope="row"><span class="lang-tr">Malzeme</span><span class="lang-en">Materials</span></th><td><div class="lang-tr">Karbon Çelik, Alüminyum, Paslanmaz Çelik 304/304L, Paslanmaz Çelik 316/316L</div><div class="lang-en">Carbon Steel, Aluminium, Stainless Steel 304/304L, Stainless Steel 316/316L</div></td></tr><tr><th scope="row"><span class="lang-tr">Sertifikalar</span><span class="lang-en">Certifications</span></th><td><div class="lang-tr">2014/34/EU (ATEX Sertifikası IIA &amp; IIB), EN 10204 Tip 3.1 veya 2.2 Malzeme Sertifikası</div><div class="lang-en">2014/34/EU (ATEX Certificate IIA &amp; IIB), EN 10204 Type 3.1 or 2.2 Material Certificate</div></td></tr><tr><th scope="row"><span class="lang-tr">Gaz Grubu</span><span class="lang-en">Gas Group</span></th><td>IIA, IIB</td></tr></tbody></table></div>''',
 
-    "end-line-flame-arrester": '''<div class="product-specs-wrap"><h3 class="specs-heading"><span class="lang-tr">Teknik Özellikler</span><span class="lang-en">Technical Specifications</span></h3><table class="product-specs-table"><tbody><tr><th scope="row"><span class="lang-tr">Tip</span><span class="lang-en">Type</span></th><td><div class="lang-tr">Deflegrasyon ve Detonasyon Tipi Hat İçi Alev Kapanı</div><div class="lang-en">Deflagration and Detonation Type Inline Flame Arrester</div></td></tr><tr><th scope="row"><span class="lang-tr">Çap</span><span class="lang-en">Size</span></th><td>2″ - 12″ / DN50 - DN300</td></tr><tr><th scope="row"><span class="lang-tr">Tasarım &amp; Test</span><span class="lang-en">Design &amp; Test</span></th><td>EN ISO 16852</td></tr><tr><th scope="row"><span class="lang-tr">Bağlantı</span><span class="lang-en">Connection</span></th><td>ASME B16.5 / DIN EN 1092-1</td></tr><tr><th scope="row"><span class="lang-tr">Malzeme</span><span class="lang-en">Materials</span></th><td><div class="lang-tr">Karbon Çelik, Alüminyum, Paslanmaz Çelik 304/304L, Paslanmaz Çelik 316/316L</div><div class="lang-en">Carbon Steel, Aluminium, Stainless Steel 304/304L, Stainless Steel 316/316L</div></td></tr><tr><th scope="row"><span class="lang-tr">Sertifikalar</span><span class="lang-en">Certifications</span></th><td><div class="lang-tr">2014/34/EU (ATEX Sertifikası IIA &amp; IIB), EN 10204 Tip 3.1 veya 2.2 Malzeme Sertifikası</div><div class="lang-en">2014/34/EU (ATEX Certificate IIA &amp; IIB), EN 10204 Type 3.1 or 2.2 Material Certificate</div></td></tr><tr><th scope="row"><span class="lang-tr">Gaz Grubu</span><span class="lang-en">Gas Group</span></th><td>IIA, IIB</td></tr></tbody></table></div>''',
+    "end-line-flame-arrester": '''<div class="product-specs-wrap"><h3 class="specs-heading"><span class="lang-tr">Teknik Özellikler</span><span class="lang-en">Technical Specifications</span></h3><table class="product-specs-table"><tbody><tr><th scope="row"><span class="lang-tr">Tip</span><span class="lang-en">Type</span></th><td><div class="lang-tr">Hat Sonu Alev Tutucu</div><div class="lang-en">End of Line Flame Arrester</div></td></tr><tr><th scope="row"><span class="lang-tr">Çap</span><span class="lang-en">Size</span></th><td>2″ - 12″ / DN50 - DN300</td></tr><tr><th scope="row"><span class="lang-tr">Tasarım &amp; Test</span><span class="lang-en">Design &amp; Test</span></th><td>EN ISO 16852</td></tr><tr><th scope="row"><span class="lang-tr">Bağlantı</span><span class="lang-en">Connection</span></th><td>ASME B16.5 / DIN EN 1092-1</td></tr><tr><th scope="row"><span class="lang-tr">Malzeme</span><span class="lang-en">Materials</span></th><td><div class="lang-tr">Karbon Çelik, Alüminyum, Paslanmaz Çelik 304/304L, Paslanmaz Çelik 316/316L</div><div class="lang-en">Carbon Steel, Aluminium, Stainless Steel 304/304L, Stainless Steel 316/316L</div></td></tr><tr><th scope="row"><span class="lang-tr">Sertifikalar</span><span class="lang-en">Certifications</span></th><td><div class="lang-tr">2014/34/EU (ATEX Sertifikası IIA &amp; IIB), EN 10204 Tip 3.1 veya 2.2 Malzeme Sertifikası</div><div class="lang-en">2014/34/EU (ATEX Certificate IIA &amp; IIB), EN 10204 Type 3.1 or 2.2 Material Certificate</div></td></tr><tr><th scope="row"><span class="lang-tr">Gaz Grubu</span><span class="lang-en">Gas Group</span></th><td>IIA, IIB</td></tr></tbody></table></div>''',
 
     "emergency-relief-valve": localized_specs_table(
     [
@@ -646,6 +669,24 @@ SPECS_TABLES = {
     "thermal-relief-valve": '''<div class="product-specs-wrap"><h3 class="specs-heading"><span class="lang-tr">Teknik Özellikler</span><span class="lang-en">Technical Specifications</span></h3><table class="product-specs-table"><tbody><tr><th scope="row"><span class="lang-tr">Tip</span><span class="lang-en">Type</span></th><td><div class="lang-tr">Yay Yüklü Termal Tahliye Vanası (TRV)</div><div class="lang-en">Spring-Loaded Thermal Relief Valve (TRV)</div></td></tr><tr><th scope="row"><span class="lang-tr">Çap</span><span class="lang-en">Size</span></th><td>1″ x 2″ - 12″ x 16″ / DN25 x DN50 - DN300 x DN400</td></tr><tr><th scope="row"><span class="lang-tr">Tasarım</span><span class="lang-en">Design</span></th><td>EN ISO 4126-1 / ASME BPVC Section VIII / API 526 / ASME B16.34</td></tr><tr><th scope="row"><span class="lang-tr">Set Basınç Aralığı</span><span class="lang-en">Set Pressure Range</span></th><td>0,5 - 425 barg</td></tr><tr><th scope="row"><span class="lang-tr">Bağlantı</span><span class="lang-en">Connection</span></th><td>ASME B16.5 / ASME B16.25 / DIN EN 1092-1</td></tr><tr><th scope="row"><span class="lang-tr">Malzeme</span><span class="lang-en">Materials</span></th><td><div class="lang-tr">ASME/ASTM ve EN Karbon Çelik, Paslanmaz Çelik<br>Özel Alaşımlar; Hastelloy, Inconel, Duplex, Super Duplex</div><div class="lang-en">ASME/ASTM and EN Carbon Steel, Stainless Steel<br>Special Alloys; Hastelloy, Inconel, Duplex, Super Duplex</div></td></tr><tr><th scope="row"><span class="lang-tr">Sertifikalar</span><span class="lang-en">Certifications</span></th><td>2014/68/EU (PED)<br>2014/34/EU (ATEX)<br>ASME UV / V Stamped / National Board<br>EN 10204 Type 3.1, 3.2, 2.2</td></tr><tr><th scope="row"><span class="lang-tr">Testler</span><span class="lang-en">Tests</span></th><td>EN ISO 4126 / API 527 / ASME B16.34</td></tr></tbody></table></div>'''
 }
 
+PIG_CARD_IMAGES = {
+    "non-intrusive-pig-signaller": ("non-intrusive-pig-signaller.png?v=20261118-2", 1300, 1210),
+    "intrusive-pig-signaller": ("intrusive-pig-signaller.png?v=20261118-2", 1254, 1254),
+    "foam-pigs": ("foam-pig-red.png?v=20261126-1", 1254, 1254),
+    "solid-cast-pigs": ("solid-cast-pigs.png?v=20261126-1", 1227, 1281),
+    "steel-pigs": ("steel-pigs.png?v=20261126-1", 1484, 1060),
+}
+
+def pig_cards(nodes):
+    cards = []
+    for node in nodes:
+        image, width, height = PIG_CARD_IMAGES[node["id"]]
+        cards.append(f'<a class="product-card" href="../products/{esc(node["id"])}.html"><span class="product-card-media"><img src="../assets/images/products/{image}" alt="" width="{width}" height="{height}" loading="lazy" decoding="async"></span><h2><span class="lang-tr">{esc(title_for(node, "tr"))}</span><span class="lang-en">{esc(title_for(node, "en"))}</span></h2></a>')
+    return '<div class="product-grid pig-cards-grid">' + ''.join(cards) + '</div>'
+
+def add_pig_cards_styles(page):
+    return page.replace("</head>", '<link rel="stylesheet" href="../assets/css/pig-signaller-grid.css?v=20261215-1">\n</head>', 1)
+
 for cat in categories:
     prefix="../"
     child_nodes=[]
@@ -669,10 +710,26 @@ for cat in categories:
         if obj["id"] == "retractable-grounding-reel":
             media = '<span class="product-card-media" aria-hidden="true"><img src="../assets/images/products/retractable-grounding-reel.png" alt="" width="1254" height="1254" loading="lazy" decoding="async"></span>'
         if obj["id"] == "wet-scrubber-systems":
-            media = '<span class="product-card-media" aria-hidden="true"><img src="../assets/images/products/wet-scrubber-systems.png" alt="" width="1254" height="1254" loading="lazy" decoding="async"></span>'
-        if obj["id"] == "pipe-type-floating-suction-unit":
-            media = '<span class="product-card-media" aria-hidden="true"><img src="../assets/images/products/pipe-type-floating-suction-unit.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></span>'
-        category_items.append(f'<a class="product-card" href="{prefix}products/{esc(obj["id"])}.html">{media}<h2><span class="lang-tr">{esc(title_for(obj,"tr"))}</span><span class="lang-en">{esc(title_for(obj,"en"))}</span></h2></a>')
+            media = '<span class="product-card-media" aria-hidden="true"><img src="../assets/images/products/wet-scrubber-systems.png?v=20261126-2" alt="" width="1254" height="1254" loading="lazy" decoding="async"></span>'
+        if obj["id"] == "floating-suction-unit":
+            media = '<span class="product-card-media" aria-hidden="true"><img src="../assets/images/products/floating-suction-unit.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></span>'
+        if obj["id"] == "oil-skimmer":
+            media = '<span class="product-card-media" aria-hidden="true"><img src="../assets/images/products/floating-suction-unit.png" alt="" width="1536" height="1024" loading="lazy" decoding="async"></span>'
+        if obj["id"] == "pigs":
+            media = '<span class="product-card-media" aria-hidden="true"><img src="../assets/images/products/foam-pig-red.png?v=20261126-1" alt="" width="1254" height="1254" loading="lazy" decoding="async"></span>'
+        if obj["id"] == "ball-valves":
+            media = '<span class="product-card-media" aria-hidden="true"><img src="../assets/images/products/ball-valves-flanged.png?v=20261130-1" alt="" width="1396" height="1127" loading="lazy" decoding="async"></span>'
+        if obj["id"] == "gate-valves":
+            media = '<span class="product-card-media" aria-hidden="true"><img src="../assets/images/products/gate-valves.png?v=20261130-3" alt="" width="1254" height="1254" loading="lazy" decoding="async"></span>'
+        if obj["id"] == "butterfly-valves":
+            media = '<span class="product-card-media" aria-hidden="true"><img src="../assets/images/products/butterfly-valves.png?v=20261130-3" alt="" width="1254" height="1254" loading="lazy" decoding="async"></span>'
+        if obj["id"] == "internal-floating-roofs-and-seals":
+            media = '<span class="product-card-media" aria-hidden="true"><img src="../assets/images/products/ldpe-seal.png?v=20261130-1" alt="" width="1536" height="1024" loading="lazy" decoding="async"></span>'
+        if not (cat["id"] == "storage-tank-equipments" and obj["id"] == "internal-floating-roofs-and-seals"):
+            category_items.append(f'<a class="product-card" href="{prefix}products/{esc(obj["id"])}.html">{media}<h2><span class="lang-tr">{esc(title_for(obj,"tr"))}</span><span class="lang-en">{esc(title_for(obj,"en"))}</span></h2></a>')
+        for alias in obj.get("listingAliases", []):
+            alias_media = f'<span class="product-card-media" aria-hidden="true"><img src="../assets/images/products/{esc(alias["image"])}" alt="" width="1254" height="1254" loading="lazy" decoding="async"></span>'
+            category_items.append(f'<a class="product-card" href="{prefix}products/{esc(obj["id"])}.html">{alias_media}<h2><span class="lang-tr">{esc(alias["titleTr"])}</span><span class="lang-en">{esc(alias["titleEn"])}</span></h2></a>')
     if category_items:
         intro_tr=''.join(p_html(entry,"tr") for entry in cat.get("descriptionTr",[]))
         intro_en=''.join(p_html(entry,"en") for entry in cat.get("descriptionEn",[]))
@@ -686,10 +743,17 @@ for cat in categories:
             content_html=f'<div class="category-intro">{intro}</div>' if intro else ''
         else:
             content_html=f'<div class="category-feature-layout"><div class="category-media" aria-hidden="true"></div><div class="category-intro">{intro}</div></div>' if intro else ''
+    if cat["id"] == "pig-cleaning-equipments":
+        groups = [pig_signallers, pigs_branch]
+        group_links = ''.join(link_for(group, prefix) for group in groups)
+        group_links = group_links.replace("../products/pigs.html", "../products/pigs?view=20261215-2")
+        content_html = '<nav class="product-child-list" aria-label="Pig groups">' + group_links + '</nav>' + pig_cards([child for group in groups for child in group["children"]])
     catalog_content_class = "catalog-content"
-    category_page_class = f"catalog-page {cat['id']}-category" if cat["id"] in {"surge-vessel-bladder", "rupture-disc", "loading-arms", "retractable-grounding-cable", "gas-scrubber-systems", "industrial-silencers", "floatin-suction-units"} else "catalog-page"
+    category_page_class = f"catalog-page {cat['id']}-category" if cat["id"] in {"surge-vessel-bladder", "rupture-disc", "loading-arms", "retractable-grounding-cable", "gas-scrubber-systems", "industrial-silencers"} else "catalog-page"
     body=f'''<div class="page-wrap {category_page_class}"><div class="breadcrumbs"><a href="{prefix}products.html"><span class="lang-tr">Ürünler</span><span class="lang-en">Products</span></a></div><div class="page-heading"><h1 id="{esc(cat['id'])}"><span class="lang-tr">{esc(category_title(cat,"tr"))}</span><span class="lang-en">{esc(category_title(cat,"en"))}</span></h1></div><div class="catalog-layout"><nav class="catalog-index" aria-label="Ürünler" data-aria-tr="Ürünler" data-aria-en="Products">{''.join(cat_nav)}</nav><div class="{catalog_content_class}">{content_html}</div></div></div>'''
     category_page = layout(category_title(cat,"tr"),body,"products",prefix,title_en=category_title(cat,"en"))
+    if cat["id"] == "pig-cleaning-equipments":
+        category_page = add_pig_cards_styles(category_page)
     if cat["id"] == "industrial-silencers":
         category_page = category_page.replace("main.css?v=nartech-career-copy-layout-20261108-1", "main.css?v=vent-silencer-20261125-1")
     if cat["id"] == "loading-arms":
@@ -721,12 +785,22 @@ for cat in categories:
             content_html=f'<div class="lang-tr">{tr_html}</div><div class="lang-en">{en_html or tr_html}</div>'
             if obj["children"]:
                 content_html+=f'<div class="product-child-list">'+''.join(link_for(child,prefix) for child in obj["children"])+"</div>"
+        if obj["id"] == "pigs":
+            content_html = pig_cards(obj["children"])
+        if obj["id"] == "pig-signallers":
+            content_html = pig_cards(obj["children"])
         title_tr=title_for(obj,"tr")
         title_en=title_for(obj,"en")
         has_specs = obj["id"] in SPECS_TABLES
         specs_html = SPECS_TABLES.get(obj["id"], "")
         layout_class = "detail-layout product-detail-specs" if has_specs else "detail-layout"
-        if obj["id"] == "vent-silencer":
+        if obj["id"] == "ball-valves":
+            media_div = '<div class="detail-media ball-valve-gallery"><figure class="ball-valve-gallery-item"><img src="../assets/images/products/ball-valves-flanged.png?v=20261130-1" alt="Flanşlı bağlantılı küresel vana" data-alt-tr="Flanşlı bağlantılı küresel vana" data-alt-en="Flanged ball valve" width="1396" height="1127" fetchpriority="high" decoding="async"></figure><figure class="ball-valve-gallery-item"><img src="../assets/images/products/ball-valves.png?v=20261130-1" alt="Kesitli dişli bağlantılı küresel vana" data-alt-tr="Kesitli dişli bağlantılı küresel vana" data-alt-en="Cutaway threaded ball valve" width="1688" height="932" loading="lazy" decoding="async"></figure></div>'
+        elif obj["id"] == "gate-valves":
+            media_div = '<div class="detail-media"><img src="../assets/images/products/gate-valves.png?v=20261130-3" alt="Sürgülü vana" data-alt-tr="Sürgülü vana" data-alt-en="Gate valve" width="1254" height="1254" fetchpriority="high" decoding="async"></div>'
+        elif obj["id"] == "butterfly-valves":
+            media_div = '<div class="detail-media"><img src="../assets/images/products/butterfly-valves.png?v=20261130-3" alt="Kelebek vana" data-alt-tr="Kelebek vana" data-alt-en="Butterfly valve" width="1254" height="1254" fetchpriority="high" decoding="async"></div>'
+        elif obj["id"] == "vent-silencer":
             media_div = '<div class="detail-media"><img src="../assets/images/products/vent-silencer.png?v=20261125-1" alt="Endüstriyel susturucu" data-alt-tr="Endüstriyel susturucu" data-alt-en="Vent silencer" width="1024" height="1536" fetchpriority="high" decoding="async"></div>'
         elif obj["id"] == "inline-flame-arrester":
             media_div = '<div class="inline-flame-gallery"><figure class="inline-flame-media"><img src="../assets/images/products/inline-flame-arrester-horizontal.jpg" alt="Hat arası alev tutucu, yatay model" data-alt-tr="Hat arası alev tutucu, yatay model" data-alt-en="In-line flame arrester, horizontal model" width="1254" height="1254" loading="lazy" decoding="async"></figure><figure class="inline-flame-media"><img src="../assets/images/products/inline-flame-arrester-vertical.jpg" alt="Hat arası alev tutucu, dikey model" data-alt-tr="Hat arası alev tutucu, dikey model" data-alt-en="In-line flame arrester, vertical model" width="1254" height="1254" loading="lazy" decoding="async"></figure></div>'
@@ -743,9 +817,23 @@ for cat in categories:
         elif obj["id"] == "retractable-grounding-reel":
             media_div = '<div class="detail-media"><img src="../assets/images/products/retractable-grounding-reel.png" alt="Geri Sarmalı Topraklama Makarası (RGR)" data-alt-tr="Geri Sarmalı Topraklama Makarası (RGR)" data-alt-en="Retractable Grounding Reel (RGR)" width="1254" height="1254" fetchpriority="high" decoding="async"></div>'
         elif obj["id"] == "wet-scrubber-systems":
-            media_div = '<div class="detail-media"><img src="../assets/images/products/wet-scrubber-systems.png" alt="Islak gaz yıkama sistemi" data-alt-tr="Islak gaz yıkama sistemi" data-alt-en="Wet scrubber system" width="1254" height="1254" fetchpriority="high" decoding="async"></div>'
-        elif obj["id"] == "pipe-type-floating-suction-unit":
-            media_div = '<div class="detail-media"><img src="../assets/images/products/pipe-type-floating-suction-unit.png" alt="Boru tipi yüzer emiş ünitesi" data-alt-tr="Boru tipi yüzer emiş ünitesi" data-alt-en="Pipe type floating suction unit" width="1536" height="1024" fetchpriority="high" decoding="async"></div>'
+            media_div = '<div class="detail-media"><img src="../assets/images/products/wet-scrubber-systems.png?v=20261126-2" alt="Islak gaz yıkama sistemi" data-alt-tr="Islak gaz yıkama sistemi" data-alt-en="Wet scrubber system" width="1254" height="1254" fetchpriority="high" decoding="async"></div>'
+        elif obj["id"] == "floating-suction-unit":
+            media_div = '<div class="detail-media"><img src="../assets/images/products/floating-suction-unit.png" alt="Yüzer emiş ünitesi" data-alt-tr="Yüzer emiş ünitesi" data-alt-en="Floating Suction Unit" width="1536" height="1024" fetchpriority="high" decoding="async"></div>'
+        elif obj["id"] == "oil-skimmer":
+            media_div = '<div class="detail-media"><img src="../assets/images/products/floating-suction-unit.png" alt="Yağ sıyırıcı" data-alt-tr="Yağ sıyırıcı" data-alt-en="Oil Skimmer" width="1536" height="1024" fetchpriority="high" decoding="async"></div>'
+        elif obj["id"] == "foam-pigs":
+            media_div = '<div class="detail-media foam-pigs-gallery"><figure class="foam-pigs-image"><img src="../assets/images/products/foam-pig-red.png?v=20261126-1" alt="Kırmızı poliüretan köpük pig" data-alt-tr="Kırmızı poliüretan köpük pig" data-alt-en="Red foam pipeline pig" width="1254" height="1254" fetchpriority="high" decoding="async"></figure><figure class="foam-pigs-image"><img src="../assets/images/products/foam-pig-yellow-red.png?v=20261126-1" alt="Kırmızı ve sarı köpük pig" data-alt-tr="Kırmızı ve sarı köpük pig" data-alt-en="Red and yellow foam pipeline pig" width="1672" height="941" loading="lazy" decoding="async"></figure></div>'
+        elif obj["id"] == "solid-cast-pigs":
+            media_div = '<div class="detail-media"><img src="../assets/images/products/solid-cast-pigs.png?v=20261126-1" alt="Katı döküm pig çeşitleri" data-alt-tr="Katı döküm pig çeşitleri" data-alt-en="Solid cast pig group" width="1227" height="1281" fetchpriority="high" decoding="async"></div>'
+        elif obj["id"] == "steel-pigs":
+            media_div = '<div class="detail-media"><img src="../assets/images/products/steel-pigs.png?v=20261126-1" alt="Çelik pig" data-alt-tr="Çelik pig" data-alt-en="Steel Pigs" width="1484" height="1060" fetchpriority="high" decoding="async"></div>'
+        elif obj["id"] == "ldpe-seal":
+            media_div = '<div class="detail-media"><img src="../assets/images/products/ldpe-seal.png?v=20261130-1" alt="LDPE Contası" data-alt-tr="LDPE Contası" data-alt-en="LDPE Seal" width="1536" height="1024" fetchpriority="high" decoding="async"></div>'
+        elif obj["id"] == "hdpe-seal":
+            media_div = '<div class="detail-media"><img src="../assets/images/products/hdpe-seal.png?v=20261130-1" alt="HDPE Contası" data-alt-tr="HDPE Contası" data-alt-en="HDPE Seal" width="1536" height="1024" fetchpriority="high" decoding="async"></div>'
+        elif obj["id"] == "chemraz-xpe-seal":
+            media_div = '<div class="detail-media"><img src="../assets/images/products/chemraz-xpe-seal.png?v=20261130-1" alt="Chemraz XPE Contası" data-alt-tr="Chemraz XPE Contası" data-alt-en="Chemraz XPE Seal" width="1536" height="1024" fetchpriority="high" decoding="async"></div>'
         elif obj["id"] == "pressure-vacuum-relief-valve":
             media_div = '<div class="pvrv-product-gallery"><figure class="pvrv-product-media"><img src="../assets/images/products/pressure-vacuum-relief-valve.jpg" alt="Basınç vakum ventili, genel görünüm" data-alt-tr="Basınç vakum ventili, genel görünüm" data-alt-en="Pressure vacuum relief valve, overall view" width="1280" height="1063" fetchpriority="high" decoding="async"></figure><figure class="pvrv-product-media pvrv-product-media-detail"><img src="../assets/images/products/pressure-vacuum-relief-valve-flanged-detail.jpg" alt="Basınç vakum ventili, flanş detayı" data-alt-tr="Basınç vakum ventili, flanş detayı" data-alt-en="Pressure vacuum relief valve, flanged detail" width="1254" height="1254" loading="lazy" decoding="async"></figure><figure class="pvrv-product-media pvrv-product-media-detail"><img src="../assets/images/products/pressure-vacuum-relief-valve-pipe-away.jpg" alt="Basınç vakum ventili, boru çıkışlı model" data-alt-tr="Basınç vakum ventili, boru çıkışlı model" data-alt-en="Pressure vacuum relief valve, pipe-away model" width="1254" height="1254" loading="lazy" decoding="async"></figure><figure class="pvrv-product-media pvrv-product-media-detail"><img src="../assets/images/products/pressure-vacuum-relief-valve-flame-arrestor.jpg" alt="Alev tutuculu basınç vakum ventili" data-alt-tr="Alev tutuculu basınç vakum ventili" data-alt-en="Pressure vacuum relief valve with flame arrester" width="1254" height="1254" loading="lazy" decoding="async"></figure></div>'
         else:
@@ -762,6 +850,8 @@ for cat in categories:
             product_content=f'<div class="{layout_class}">{media_div}<article class="product-copy"><h1><span class="lang-tr">{esc(title_tr)}</span><span class="lang-en">{esc(title_en or title_tr)}</span></h1>{content_html}{specs_html}<a class="button quote-action" href="../contact.html?product={esc(obj["id"])}"><span class="lang-tr">Gönder</span><span class="lang-en">Send</span></a></article></div>' if not obj["children"] else f'<article class="product-copy"><h1><span class="lang-tr">{esc(title_tr)}</span><span class="lang-en">{esc(title_en or title_tr)}</span></h1>{content_html}<a class="button quote-action" href="../contact.html?product={esc(obj["id"])}"><span class="lang-tr">Gönder</span><span class="lang-en">Send</span></a></article>'
         detail=f'''<div class="page-wrap product-detail"><div class="breadcrumbs"><a href="../products.html"><span class="lang-tr">Ürünler</span><span class="lang-en">Products</span></a> / <a href="../categories/{esc(cat['id'])}.html"><span class="lang-tr">{esc(category_title(cat,"tr"))}</span><span class="lang-en">{esc(category_title(cat,"en"))}</span></a></div>{product_content}</div>'''
         product_page=layout(title_tr,detail,"products","../",title_en=title_en)
+        if obj["id"] in {"pigs", "pig-signallers"}:
+            product_page = add_pig_cards_styles(product_page)
         if obj["id"] == "vent-silencer":
             product_page = product_page.replace("main.css?v=nartech-career-copy-layout-20261108-1", "main.css?v=vent-silencer-20261125-1")
         if obj["id"] == "loading-arms":
@@ -850,6 +940,32 @@ urls=['index.html','about.html','what-we-do.html','services.html','products.html
 urls += [f'categories/{c["id"]}.html' for c in categories]
 urls += [f'products/{x["id"]}.html' for c in categories for x in flatten(c['items'])]
 base_url='https://nartech.com.tr/'
-sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{base_url if u == "index.html" else base_url + u}</loc></url>\n' for u in urls)+'</urlset>\n'
+def canonical_page_path(filename):
+    if filename == "index.html":
+        return ""
+    return filename[:-5] if filename.lower().endswith(".html") else filename
+
+sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{base_url + canonical_page_path(u)}</loc></url>\n' for u in urls)+'</urlset>\n'
 (OUT/"sitemap.xml").write_text(sitemap,encoding="utf-8")
+
+# Keep all navigable page URLs extensionless; Apache maps them back to these files.
+def clean_page_href(match):
+    quote, value = match.group(1), match.group(2)
+    if value.startswith(("http://", "https://", "//")):
+        return f"href={quote}{value}{quote}"
+    split = re.match(r"^(.*?)([?#].*)?$", value)
+    path, tail = split.group(1), split.group(2) or ""
+    if path.lower().endswith("/index.html"):
+        path = path[:-len("index.html")]
+    elif path.lower() == "index.html":
+        path = "./"
+    elif path.lower().endswith(".html"):
+        path = path[:-5]
+    return f"href={quote}{path}{tail}{quote}"
+
+for html_path in OUT.rglob("*.html"):
+    source = html_path.read_text(encoding="utf-8")
+    clean = re.sub(r"\bhref=(['\"])(.*?)\1", clean_page_href, source, flags=re.I)
+    if clean != source:
+        html_path.write_text(clean, encoding="utf-8")
 print(f"Generated {len(urls)} source-backed pages.")

@@ -2397,9 +2397,9 @@ a.product-card[href$="foam-tanks.html"] .product-card-media { overflow: hidden; 
     align-items: center;
     flex: 0 0 auto;
   }
-  .site-nav > a:not(.mobile-nav-brand) > .lang-tr,
-  .site-nav > a:not(.mobile-nav-brand) > .lang-en,
-  .site-nav > a:not(.mobile-nav-brand) > .lang-ru {
+  #site-nav > a:not(.mobile-nav-brand) > .lang-tr,
+  #site-nav > a:not(.mobile-nav-brand) > .lang-en,
+  #site-nav > a:not(.mobile-nav-brand) > .lang-ru {
     grid-area: nav-label;
     display: inline-block !important;
     width: max-content;
@@ -2527,4 +2527,381 @@ a.product-card[href$="foam-tanks.html"] .product-card-media { overflow: hidden; 
 @media (max-width: 820px) {
   .emergency-relief-page .emergency-relief-gallery,
   .inline-flame-page .inline-flame-gallery { width: min(100%, 520px); }
+}
+
+/* Keep Foam Pigs images separate and stacked within the standard media column. */
+.product-detail > .detail-layout:not(.detail-layout-copy) > .foam-pigs-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  place-items: stretch;
+  gap: 12px;
+  aspect-ratio: auto;
+  overflow: visible;
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+.foam-pigs-gallery .foam-pigs-image {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  aspect-ratio: 1.45 / 1;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px;
+  background: #f3f7f4;
+}
+.foam-pigs-gallery .foam-pigs-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: multiply;
+}
+.product-detail > .detail-layout:not(.detail-layout-copy) > .foam-pigs-gallery .foam-pigs-image:nth-child(1) img {
+  transform: scale(1.08) !important;
+}
+.product-detail > .detail-layout:not(.detail-layout-copy) > .foam-pigs-gallery .foam-pigs-image:nth-child(2) img {
+  transform: scale(1.035) !important;
+}
+@media (max-width: 820px) {
+  .product-detail > .detail-layout:not(.detail-layout-copy) > .foam-pigs-gallery {
+    width: min(100%, 520px);
+    margin-inline: auto;
+  }
+}
+
+a.product-card[href$="/products/pigs"] .product-card-media { position: relative; display: grid; aspect-ratio: 4 / 3; overflow: hidden; }
+a.product-card[href$="/products/pigs"] .product-card-media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Keep the Pig Signaller category thumbnail comfortably framed. */
+.catalog-page a.product-card[href$="/products/pig-signallers"] .product-card-media {
+  position: relative;
+  display: grid;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.catalog-page a.product-card[href$="/products/pig-signallers"] .product-card-media img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  box-sizing: border-box;
+  padding: 12%;
+  object-fit: contain;
+  object-position: center;
+}
+.catalog-page a.product-card[href$="/products/pigs"] .product-card-media img {
+  box-sizing: border-box;
+  padding: 8%;
+  transform: scale(1.32);
+}
+
+/* Ball valve detail gallery: new flanged image first, original cutaway retained below. */
+.product-detail > .detail-layout:not(.detail-layout-copy) > .ball-valve-gallery {
+  width: min(100%, 520px);
+  max-width: 520px;
+  aspect-ratio: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+.product-detail .ball-valve-gallery-item {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #f3f7f4;
+  padding: 14px;
+}
+.product-detail > .detail-layout:not(.detail-layout-copy) > .ball-valve-gallery .ball-valve-gallery-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: multiply;
+  transform: none !important;
+}
+@media (max-width: 600px) {
+  .product-detail > .detail-layout:not(.detail-layout-copy) > .ball-valve-gallery {
+    width: min(100%, 420px);
+    max-width: 420px;
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: auto;
+  }
+}
+
+/* ========================================================
+   2026-12 Content & Layout Revision (Home, About Us, What We Do)
+   ======================================================== */
+@media (min-width: 821px) {
+  .home-hero {
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    align-items: center;
+  }
+  .home-hero-copy {
+    max-width: none;
+  }
+  .home-hero h1 {
+    max-width: none;
+    font-size: clamp(21px, 2.08vw, 27.5px);
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+  html[data-language="ru"] .home-hero h1 {
+    font-size: clamp(19px, 1.82vw, 24.5px);
+  }
+  .home-hero p,
+  .home-what-intro-copy p:not(.home-partner-quote),
+  .about-hero-copy p,
+  .about-qualifications-intro,
+  .capabilities-item p {
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+  }
+  .home-hero p {
+    max-width: none;
+  }
+}
+
+.home-sectors-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 26px;
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #f8fbf9;
+}
+.home-sectors-list li {
+  position: relative;
+  padding-left: 15px;
+  color: #1f3327;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.home-sectors-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.56em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--green);
+}
+@media (max-width: 520px) {
+  .home-sectors-list {
+    grid-template-columns: 1fr;
+    gap: 7px;
+    padding: 12px 14px;
+  }
+}
+
+.home-what-intro {
+  border-bottom: 1px solid var(--line);
+  padding: 34px 0 38px;
+}
+.home-what-intro-copy p.home-partner-quote {
+  max-width: 920px;
+  margin: 18px 0 0;
+  padding-left: 14px;
+  border-left: 2.5px solid #8bb69a;
+  color: var(--green);
+  font-weight: 600;
+  text-align: left;
+}
+
+/* About Us: taller balanced media beside expanded 4-paragraph intro */
+@media (min-width: 821px) {
+  .about-hero {
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    align-items: stretch;
+    gap: clamp(28px, 3.6vw, 48px);
+  }
+  .about-hero-media {
+    aspect-ratio: auto;
+    min-height: 340px;
+    height: 100%;
+  }
+}
+@media (max-width: 820px) {
+  .about-hero-media {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* About Us: Manufacturing Qualifications & International Standards Table */
+.about-qualifications {
+  max-width: 980px;
+  margin: 0 auto 28px;
+}
+.about-qualifications h2 {
+  margin: 0 0 12px;
+  color: var(--green);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-align: center;
+}
+.about-qualifications-intro {
+  max-width: 880px;
+  margin: 0 auto 22px;
+  color: #34463b;
+  font-size: clamp(14.5px, 1.08vw, 15.8px);
+  line-height: 1.7;
+}
+.qualifications-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(24, 58, 39, 0.045);
+}
+.qualifications-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.8px;
+  line-height: 1.55;
+}
+.qualifications-table thead th {
+  padding: 13px 18px;
+  text-align: left;
+  background: var(--green-soft);
+  color: var(--green-dark);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-bottom: 1.5px solid var(--green-line);
+}
+.qualifications-table tbody th,
+.qualifications-table tbody td {
+  padding: 12px 18px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+}
+.qualifications-table tbody tr:last-child th,
+.qualifications-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.qualifications-table tbody th {
+  width: 34%;
+  min-width: 170px;
+  color: #1b2e23;
+  font-weight: 650;
+  background: #fafcfb;
+  border-right: 1px solid var(--line);
+}
+.qualifications-table tbody td {
+  color: #2f4236;
+  font-weight: 500;
+}
+.qualifications-table tbody tr:hover td {
+  background: #f5f9f6;
+}
+@media (max-width: 620px) {
+  .qualifications-table {
+    font-size: 13.5px;
+  }
+  .qualifications-table thead th,
+  .qualifications-table tbody th,
+  .qualifications-table tbody td {
+    padding: 10px 12px;
+  }
+  .qualifications-table tbody th {
+    width: 40%;
+    min-width: 128px;
+  }
+}
+
+/* What We Do: Stacked Core Capabilities Section */
+.capabilities-section {
+  max-width: 960px;
+  margin: 10px auto 0;
+  padding-top: 8px;
+}
+.capabilities-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vw, 22px);
+  margin: 0 0 26px;
+  text-align: center;
+  color: var(--green);
+  font-size: clamp(24px, 2.5vw, 31px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.capabilities-heading::before,
+.capabilities-heading::after {
+  content: "";
+  width: clamp(18px, 3vw, 38px);
+  height: 1px;
+  flex: 0 0 clamp(18px, 3vw, 38px);
+  background: #9ebba8;
+}
+.capabilities-stack {
+  display: grid;
+  gap: 16px;
+}
+.capabilities-item {
+  padding: clamp(20px, 2.5vw, 26px) clamp(20px, 2.8vw, 30px);
+  border: 1px solid var(--line);
+  border-left: 3.5px solid var(--green);
+  border-radius: 10px;
+  background: linear-gradient(145deg, #ffffff, #f8fbf9);
+  box-shadow: 0 6px 20px rgba(24, 58, 39, 0.04);
+}
+.capabilities-item h3 {
+  margin: 0 0 8px;
+  color: var(--green);
+  font-size: clamp(17px, 1.4vw, 19.5px);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.capabilities-item p {
+  margin: 0 0 10px;
+  color: #34463b;
+  font-size: clamp(14.8px, 1.12vw, 16px);
+  line-height: 1.72;
+}
+.capabilities-item p:last-child {
+  margin-bottom: 0;
 }

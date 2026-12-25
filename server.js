@@ -275,7 +275,7 @@ const TYPES = {
   '.json':'application/json; charset=utf-8', '.xml':'application/xml; charset=utf-8', '.txt':'text/plain; charset=utf-8',
   '.svg':'image/svg+xml', '.png':'image/png', '.jpg':'image/jpeg', '.jpeg':'image/jpeg', '.webp':'image/webp', '.ico':'image/x-icon',
 };
-const PUBLIC_ROOT_FILES = new Set(['index.html','about.html','what-we-do.html','products.html','services.html','contact.html','calculator.html','faq.html','robots.txt','sitemap.xml']);
+const PUBLIC_ROOT_FILES = new Set(['index.html','about.html','what-we-do.html','products.html','services.html','contact.html','calculator.html','career.html','faq.html','about','what-we-do','products','services','contact','calculator','career','faq','robots.txt','sitemap.xml']);
 const PUBLIC_DIRECTORIES = new Set(['assets','categories','products']);
 
 const server = http.createServer(async (req, res) => {
@@ -285,10 +285,36 @@ const server = http.createServer(async (req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
   catch { res.writeHead(400).end(''); return; }
+  const requestUrl = new URL(req.url, 'http://localhost');
+  const localeMatch = pathname.match(/^\/(en|ru)(?=\/|$)/i);
+  const localePrefix = localeMatch ? `/${localeMatch[1].toLowerCase()}` : '';
+  const localeRoot = pathname.match(/^\/(en|ru)$/i);
+  if (localeRoot) {
+    res.writeHead(308, { Location: `/${localeRoot[1].toLowerCase()}/${requestUrl.search}` }).end();
+    return;
+  }
+  if (/\/index\.html$/i.test(pathname)) {
+    const destination = pathname.replace(/index\.html$/i, '') || '/';
+    res.writeHead(301, { Location: `${destination}${requestUrl.search}` }).end();
+    return;
+  }
+  if (/\.html$/i.test(pathname)) {
+    const cleanPath = pathname.slice(0, -5);
+    res.writeHead(301, { Location: `${cleanPath}${requestUrl.search}` }).end();
+    return;
+  }
+  pathname = pathname.replace(/^\/(?:en|ru)(?=\/|$)/i, '') || '/';
   if (pathname.startsWith('/api/')) return apiRequest(req, res, pathname);
   if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405).end(''); return; }
 
-  const relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  let relative = pathname === '/' ? 'index.html' : pathname.replace(/^\/+/, '');
+  if (relative.replace(/\/+$/, '') === 'products') {
+    res.writeHead(302, {
+      Location: `${localePrefix}/categories/storage-tank-equipments${requestUrl.search}`,
+      'Cache-Control': 'no-store',
+    }).end();
+    return;
+  }
   const firstSegment = relative.split('/')[0];
   if (relative.split('/').some(segment => segment.startsWith('.')) ||
       (relative.includes('/') && !PUBLIC_DIRECTORIES.has(firstSegment)) ||

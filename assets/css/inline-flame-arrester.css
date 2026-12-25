@@ -3,19 +3,43 @@
 .inline-flame-hero { display: flex; flex-direction: column; align-items: stretch; gap: 26px; }
 .inline-flame-title { width: 100%; margin: 0; padding: 0 0 20px; border-bottom: 1px solid var(--line); color: var(--green); font-size: clamp(30px, 3.2vw, 42px); line-height: 1.15; letter-spacing: -.03em; text-align: center; }
 .inline-flame-gallery { width: min(100%, 840px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: clamp(14px, 2vw, 22px); min-width: 0; margin-inline: auto; }
-.inline-flame-media { display: grid; place-items: center; width: 100%; aspect-ratio: 1 / 1; min-width: 0; margin: 0; overflow: hidden; padding: 7px; border: 1px solid var(--line); border-radius: 16px; background: #f3f7f4; box-shadow: 0 8px 24px rgb(20 79 50 / 6%); }
-.inline-flame-media img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.inline-flame-media { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1 / 1; min-width: 0; margin: 0; overflow: hidden; padding: 7px; border: 1px solid var(--line); border-radius: 16px; background: #f3f7f4; box-shadow: 0 8px 24px rgb(20 79 50 / 6%); }
+.inline-flame-media img { position: absolute; inset: 7px; display: block; width: calc(100% - 14px); height: calc(100% - 14px); min-width: 0; min-height: 0; object-fit: contain; object-position: center; mix-blend-mode: multiply; }
 .inline-flame-copy { width: min(100%, 980px); margin-inline: auto; padding: 0; color: var(--ink); }
-.inline-flame-copy p { margin: 0 0 15px; font-size: 16px; line-height: 1.72; }
+.inline-flame-copy p { margin: 0 0 15px; font-size: 17px; line-height: 1.72; }
 .inline-flame-copy p:last-child { margin-bottom: 0; }
 .inline-flame-specs { max-width: 1040px; margin: 46px auto 0; }
+@media (min-width: 821px) {
+  .inline-flame-page .inline-flame-hero {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: ". title" "gallery copy";
+    align-items: stretch;
+    column-gap: clamp(28px, 4.5vw, 58px);
+    row-gap: 12px;
+  }
+  .inline-flame-page .inline-flame-title { grid-area: title; text-align: left; }
+  .inline-flame-page .inline-flame-gallery {
+    grid-area: gallery;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-self: stretch;
+    gap: 12px;
+    margin: 0;
+  }
+  .inline-flame-page .inline-flame-media { flex: 1 1 0; height: auto; min-height: 0; aspect-ratio: auto; }
+  .inline-flame-page .inline-flame-copy { grid-area: copy; width: 100%; margin: 0; }
+}
 @media (max-width: 640px) {
   .inline-flame-page { margin-top: 20px; }
   .inline-flame-hero { gap: 18px; }
   .inline-flame-title { padding-bottom: 15px; font-size: clamp(26px, 7vw, 32px); }
   .inline-flame-gallery { width: min(100%, 360px); grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .inline-flame-media { padding: 5px; border-radius: 11px; box-shadow: 0 4px 14px rgb(20 79 50 / 5%); }
-  .inline-flame-copy p { margin-bottom: 12px; font-size: 15px; line-height: 1.65; }
+  .inline-flame-media img { inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); }
+  .inline-flame-copy p { margin-bottom: 12px; font-size: 16px; line-height: 1.65; }
   .inline-flame-specs { margin-top: 30px; }
 }
 
@@ -41,10 +65,10 @@
 .emergency-relief-hero { display: flex; flex-direction: column; align-items: stretch; gap: 26px; }
 .emergency-relief-title { width: 100%; margin: 0; padding: 0 0 20px; border-bottom: 1px solid var(--line); color: var(--green); font-size: clamp(30px, 3.2vw, 42px); line-height: 1.15; letter-spacing: -.03em; text-align: center; }
 .emergency-relief-gallery { width: min(100%, 840px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: clamp(14px, 2vw, 22px); min-width: 0; margin-inline: auto; }
-.emergency-relief-media { display: grid; place-items: center; width: 100%; aspect-ratio: 1 / 1; min-width: 0; margin: 0; overflow: hidden; padding: 7px; border: 1px solid var(--line); border-radius: 16px; background: #f3f7f4; box-shadow: 0 8px 24px rgb(20 79 50 / 6%); }
-.emergency-relief-media img { display: block; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.emergency-relief-media { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 1 / 1; min-width: 0; margin: 0; overflow: hidden; padding: 7px; border: 1px solid var(--line); border-radius: 16px; background: #f3f7f4; box-shadow: 0 8px 24px rgb(20 79 50 / 6%); }
+.emergency-relief-media img { position: absolute; inset: 7px; display: block; width: calc(100% - 14px); height: calc(100% - 14px); min-width: 0; min-height: 0; object-fit: contain; object-position: center; mix-blend-mode: multiply; }
 .emergency-relief-copy { width: min(100%, 980px); margin-inline: auto; padding: 0; color: var(--ink); }
-.emergency-relief-copy p { margin: 0 0 15px; font-size: 16px; line-height: 1.72; }
+.emergency-relief-copy p { margin: 0 0 15px; font-size: 17px; line-height: 1.72; }
 .emergency-relief-copy p:last-child { margin-bottom: 0; }
 .emergency-relief-specs { max-width: 1040px; margin: 46px auto 0; }
 @media (max-width: 640px) {
@@ -53,7 +77,8 @@
   .emergency-relief-title { padding-bottom: 15px; font-size: clamp(26px, 7vw, 32px); }
   .emergency-relief-gallery { width: min(100%, 360px); grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .emergency-relief-media { padding: 5px; border-radius: 11px; box-shadow: 0 4px 14px rgb(20 79 50 / 5%); }
-  .emergency-relief-copy p { margin-bottom: 12px; font-size: 15px; line-height: 1.65; }
+  .emergency-relief-media img { inset: 5px; width: calc(100% - 10px); height: calc(100% - 10px); }
+  .emergency-relief-copy p { margin-bottom: 12px; font-size: 16px; line-height: 1.65; }
   .emergency-relief-specs { margin-top: 30px; }
 }
 
@@ -82,4 +107,38 @@
   .emergency-relief-page .emergency-relief-gallery { grid-template-columns: minmax(0, 1fr); }
   .inline-flame-page .inline-flame-media,
   .emergency-relief-page .emergency-relief-media { aspect-ratio: 1 / 1; }
+}
+
+/* Match the stacked Emergency Relief Valve images to the description height. */
+@media (min-width: 821px) {
+  .emergency-relief-page .emergency-relief-hero {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: ". title" "gallery copy";
+    align-items: stretch;
+    column-gap: clamp(28px, 4.5vw, 58px);
+    row-gap: 12px;
+  }
+
+  .emergency-relief-page .emergency-relief-title { grid-area: title; text-align: left; }
+
+  .emergency-relief-page .emergency-relief-gallery {
+    grid-area: gallery;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    align-self: stretch;
+    gap: 12px;
+    margin: 0;
+  }
+
+  .emergency-relief-page .emergency-relief-media {
+    flex: 1 1 0;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  .emergency-relief-page .emergency-relief-copy { grid-area: copy; width: 100%; margin: 0; }
 }

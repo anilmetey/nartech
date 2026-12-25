@@ -17,9 +17,27 @@
     element.textContent = statusCopy[key][root.dataset.language] || '';
   };
 
+  const languageFromUrl = () => {
+    const match = window.location.pathname.match(/^\/(en|ru)(?:\/|$)/i);
+    return match ? match[1].toLowerCase() : null;
+  };
   const selectedLanguage = () => {
+    const urlLanguage = languageFromUrl();
+    if (urlLanguage) return urlLanguage;
     try { return localStorage.getItem('nartech-language') || 'en'; }
     catch { return 'en'; }
+  };
+  const updateLanguageUrl = language => {
+    if (!['http:', 'https:'].includes(window.location.protocol)) return;
+    const url = new URL(window.location.href);
+    let pathname = url.pathname.replace(/^\/(?:en|ru)(?=\/|$)/i, '') || '/';
+    if (pathname.toLowerCase() === '/index.html' || pathname.toLowerCase() === '/index') pathname = '/';
+    else pathname = pathname.replace(/\.html$/i, '');
+    url.pathname = language === 'tr'
+      ? pathname
+      : `/${language}${pathname === '/' ? '/' : pathname}`;
+    try { window.history.replaceState(window.history.state, '', url); }
+    catch { /* Keep language switching functional if the host disallows URL updates. */ }
   };
   const prepareRussianContent = () => {
     if (document.documentElement.dataset.ruContentReady === 'true') return;
@@ -28,6 +46,16 @@
       const translated = source.cloneNode(true);
       translated.classList.remove('lang-en');
       translated.classList.add('lang-ru');
+      const russianNavLabels = {
+        'Who We Are': 'О компании',
+        'About Us': 'О компании',
+        'What We Do': 'Что делаем',
+        Products: 'Товары',
+      };
+      const navigationLabel = source.textContent.trim();
+      if (source.closest('#site-nav') && russianNavLabels[navigationLabel]) {
+        translated.textContent = russianNavLabels[navigationLabel];
+      }
       translated.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
       if (translated.matches('[data-count-up]')) {
         translated.dataset.countPrefix = 'Более ';
@@ -131,6 +159,7 @@
   };
   const setLanguage = language => {
     language = ['tr', 'en', 'ru'].includes(language) ? language : 'tr';
+    updateLanguageUrl(language);
     if (language === 'ru') prepareRussianContent();
     root.dataset.language = language;
     root.setAttribute('data-language', language);

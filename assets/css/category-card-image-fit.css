@@ -1,0 +1,36 @@
+/* Keep product cards on these category pages at a fixed shape, independent of each source image's intrinsic dimensions. */
+.industrial-valves-page .catalog-content .product-card-media,
+.fire-fighting-equipments-page .catalog-content .product-card-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: linear-gradient(145deg, #f8faf8, #edf2ee);
+}
+
+.industrial-valves-page .catalog-content .product-card-media img,
+.fire-fighting-equipments-page .catalog-content .product-card-media img {
+  position: absolute;
+  inset: 8px;
+  display: block;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 640px) {
+  .industrial-valves-page .catalog-content .product-card-media img,
+  .fire-fighting-equipments-page .catalog-content .product-card-media img {
+    inset: 6px;
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
+  }
+}

@@ -1,0 +1,25 @@
+.spare-parts-category .product-card-media {
+  display: grid;
+  aspect-ratio: 4 / 3;
+  place-items: center;
+  padding: 10px;
+  background: #f3f7f4;
+}
+
+.spare-parts-category .product-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.spare-parts-category .product-card h2 {
+  min-height: 0;
+}
+
+.spare-parts-detail > .detail-media {
+  aspect-ratio: 2 / 1;
+  background: #f3f7f4;
+}

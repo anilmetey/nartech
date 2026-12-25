@@ -1,0 +1,35 @@
+.pig-signaller-grid .product-card-media,
+.pig-cards-grid .product-card-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: linear-gradient(145deg, #f8faf8, #edf2ee);
+}
+
+.pig-signaller-grid .product-card-media img,
+.pig-cards-grid .product-card-media img {
+  position: absolute;
+  inset: 8px;
+  display: block;
+  width: calc(100% - 16px);
+  height: calc(100% - 16px);
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  object-position: center;
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 540px) {
+  .pig-signaller-grid .product-card-media img,
+.pig-cards-grid .product-card-media img {
+    inset: 6px;
+    width: calc(100% - 12px);
+    height: calc(100% - 12px);
+  }
+}

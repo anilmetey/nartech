@@ -1,71 +1,153 @@
 {
   "home": {
-    "titleTr": "Doğru Mühendislik & Doğru Ürün.",
-    "bodyTr": "Petrol & Gaz, Petrokimya, Kimya, Su, Upstream, Downstream ve Offshore sektörlerinde; uluslararası güvenlik, kalite ve performans standartlarına tam uyumlu, dünya standartlarında mühendislik çözümleri sunuyoruz.",
+    "titleTr": "Doğru Mühendislik & Doğru Ürün",
+    "bodyTr": "NarTech; tank terminalleri, rafineriler, EPC yüklenicileri ve endüstriyel tesisler için özel ürünler sunar. Teknik bilgi birikimimizi uluslararası üretim ortaklıklarıyla birleştirerek, proje gereksinimlerini güvenilir ve amaca uygun ürünlerle destekliyoruz. Çözümlerimiz ve ürün portföyümüz, uluslararası güvenlik, kalite ve performans standartlarına tam uyumlu olacak şekilde, aşağıda belirtilen sektörlere hitap etmektedir.",
     "titleEn": "The Right Engineering & The Right Products",
-    "bodyEn": "We provide world-class engineering solutions across the Oil & Gas, Petrochemical, Chemical, Water, Upstream, Downstream, and Offshore industries, fully compliant with international safety, quality, and performance standards."
-  },
-  "about": {
-    "titleTr": "Hakkımızda",
-    "paragraphsTr": [
+    "bodyEn": "NarTech provides specialized products for tank terminals, refineries, EPC contractors, and industrial facilities. We combine technical know-how and international manufacturing partnerships to support project requirements with reliable, fit-for-purpose products. Our solutions and product portfolio address the sectors below, fully compliant with international safety, quality, and performance standards.",
+    "sectors": [
       {
-        "text": "NarTech olarak, Petrol & Gaz, Petrokimya, Kimya, Su, Upstream, Downstream ve Offshore sektörlerinde 10 yılı aşkın mühendislik deneyimimizle, müşterilerimize güvenilir, teknik açıdan doğru ve ekonomik çözümler sunuyoruz.",
-        "source": "Who We Are - About US.docx:2"
+        "tr": "Petrol ve Gaz",
+        "en": "Oil & Gas"
       },
       {
-        "text": "Rafineriler, tank çiftlikleri ve doğal gaz boru hattı uygulamaları için; depolama tankı ekipmanları, vanalar ve yangın koruma sistemleri başta olmak üzere, mühendislik onayından geçmiş geniş bir ürün yelpazesi tedarik ediyoruz. Endüstriyel tesis ve terminaller için kritik yedek parçalara hızlı ve güvenilir erişim sağlıyoruz.",
-        "source": "Who We Are - About US.docx:3"
+        "tr": "Açık Deniz (Offshore)",
+        "en": "Offshore"
       },
       {
-        "text": "Her proje, bizim için önce bir mühendislik problemidir. Ürün seçiminden tedarike kadar tüm süreci bu bakış açısıyla ele alıyoruz.",
-        "source": "Who We Are - About US.docx:4"
+        "tr": "Petrokimya",
+        "en": "Petrochemical"
       },
       {
-        "text": "Sektörün önde gelen EPC yüklenicileri ve son kullanıcıları için gerçekleştirdiğimiz projeler, kompleks endüstriyel ihtiyaçları yakından tanımamızı sağlıyor; uluslararası standartlara ve proje şartnamelerine tam uyumlu çözümler sunuyoruz.",
-        "source": "Who We Are - About US.docx:5"
+        "tr": "Enerji Santralleri ve Enerji",
+        "en": "Power Plants & Energy"
       },
       {
-        "text": "Hedefimiz basit: Doğru ürünü, doğru çözümü, doğru zamanda sunmak.",
-        "source": "Who We Are - About US.docx:6"
-      }
-    ],
-    "titleEn": "About Us",
-    "paragraphsEn": [
-      {
-        "text": "As NarTech, our engineering team brings over 10 years of experience across the Oil & Gas, Petrochemical, Chemical, Water, Upstream, Downstream, and Offshore sectors. We provide our clients with dependable, technically sound, and cost-effective solutions.",
-        "source": "Who We Are - About US.docx:8"
+        "tr": "Kimya",
+        "en": "Chemical"
       },
       {
-        "text": "For refineries, tank farms, and natural gas pipeline applications, we supply a wide range of engineering-approved products, primarily storage tank equipment, valves, and fire protection systems. We also ensure fast, dependable access to critical spare parts for industrial facilities and terminals.",
-        "source": "Who We Are - About US.docx:9"
+        "tr": "Denizcilik",
+        "en": "Marine"
       },
       {
-        "text": "We treat every project first and foremost as an engineering challenge. We approach the entire process, from product selection through procurement, from this same technical perspective.",
-        "source": "Who We Are - About US.docx:10"
+        "tr": "Su ve Atıksu",
+        "en": "Water & Wastewater"
       },
       {
-        "text": "The projects we deliver for leading EPC contractors and end users give us direct insight into complex industrial requirements. We provide solutions that fully comply with international standards and project specifications.",
-        "source": "Who We Are - About US.docx:11"
-      },
-      {
-        "text": "Our commitment is simple: delivering the right product, the right solution, at the right time.",
-        "source": "Who We Are - About US.docx:12"
+        "tr": "Gıda ve İçecek",
+        "en": "Food & Beverage"
       }
     ]
   },
-  "homeWhatWeDo": {
+  "about": {
+    "titleTr": "Hakkımızda",
+    "titleEn": "About Us",
     "paragraphsTr": [
       {
-        "text": "Ayrıca tank terminalleri, rafineriler ve önde gelen EPC yüklenicileri için uzmanlaşmış ürün tedariki ve mühendislik çözümleri sunuyoruz.",
-        "source": "Mahmut Tunaz: 2026-11-08"
+        "text": "10 yılı aşkın mühendislik deneyimiyle NarTech ekibi; Petrol ve Gaz (üretim ve işleme), Petrokimya, Kimya, Su ve Atık Su, Açık Deniz (offshore), Enerji Üretimi, Denizcilik ile Gıda ve İçecek gibi pek çok farklı sektörde güvenilir, teknik açıdan sağlam ve maliyet etkin çözümler sunmaktadır.",
+        "source": "Mahmut Tunaz: 2026-12-24"
       },
       {
-        "text": "Müşterilerimizin teknik gereksinimleri, proje ihtiyaçları ve proje şartnameleri doğrultusunda, en yüksek uluslararası standartlara uygun, küresel ölçekte sertifikalı üreticilerden en uygun ürün ve çözümleri tedarik edip teslim ediyoruz.",
-        "source": "Mahmut Tunaz: 2026-11-08"
+        "text": "Rafineriler, tank sahaları, doğal gaz iletim hatları ve diğer endüstriyel tesisler için mühendislik onaylı geniş bir ürün ve ekipman yelpazesi sağlama konusunda uzmanız. Temel ürün portföyümüz; depolama tankı ekipmanları, endüstriyel vanalar ve yangından korunma sistemlerini kapsamakta olup, tüm süreçlerimizde kaliteye, teknik uygunluğa ve operasyonel güvenilirliğe büyük önem veriyoruz.",
+        "source": "Mahmut Tunaz: 2026-12-24"
       },
       {
-        "text": "Derin mühendislik uzmanlığımızı, teknik bilgi birikimimizi ve uluslararası iş ortaklıklarımızı bir araya getirerek her projenin özel gereksinimlerine uygun, güvenilir ve verimli çözümler sunuyoruz.",
-        "source": "Mahmut Tunaz: 2026-11-08"
+        "text": "Ürün tedarikinin ötesinde; kritik ekipman, bağlantı parçaları, yedek parça ve bileşenlerin güvenilir bir şekilde temin edilmesini ve zamanında teslimatını gerçekleştiriyoruz. Böylece müşterilerimizin operasyonel sürekliliklerini korumalarına; endüstriyel tesislerin, terminallerin ve büyük ölçekli mühendislik projelerinin zorlu gereksinimlerini karşılamalarına destek oluyoruz.",
+        "source": "Mahmut Tunaz: 2026-12-24"
+      },
+      {
+        "text": "NarTech olarak; mühendislik uzmanlığımızı, kaliteli ürünlerimizi ve müşteri odaklı yaklaşımımızı bir araya getirerek, müşterilerimiz için kalıcı değer yaratan çözümler sunuyoruz.",
+        "source": "Mahmut Tunaz: 2026-12-24"
+      }
+    ],
+    "paragraphsEn": [
+      {
+        "text": "With over 10 years of engineering experience, the NarTech team delivers reliable, technically sound, and cost-effective solutions across a wide range of industries, including Oil & Gas (Upstream & Downstream), Petrochemical, Chemical, Water & Wastewater, Offshore, Power Generation & Energy, Marine, and Food & Beverage.",
+        "source": "Mahmut Tunaz: 2026-12-24"
+      },
+      {
+        "text": "We specialize in supplying a comprehensive range of engineering-approved products and equipment for refineries, tank farms, natural gas transmission pipelines, and other industrial facilities. Our core product portfolio includes storage tank equipment, industrial valves, and fire protection systems, supported by a strong focus on quality, technical compliance, and operational reliability.",
+        "source": "Mahmut Tunaz: 2026-12-24"
+      },
+      {
+        "text": "Beyond product supply, we provide dependable sourcing and timely delivery of critical equipment, fittings, spare parts, and components, helping our clients maintain operational continuity and meet the demanding requirements of industrial plants, terminals, and large-scale engineering projects.",
+        "source": "Mahmut Tunaz: 2026-12-24"
+      },
+      {
+        "text": "At NarTech, we combine engineering expertise, quality products, and a customer-focused approach to deliver solutions that create lasting value for our clients.",
+        "source": "Mahmut Tunaz: 2026-12-24"
+      }
+    ],
+    "qualifications": {
+      "titleTr": "Üretim Yetkinlikleri ve Uluslararası Standartlar",
+      "titleEn": "Manufacturing Qualifications & International Standards",
+      "introTr": "Üretim ve tedarik ağımız; ilgili ISO sertifikalı yönetim sistemlerine, geçerli sektör onaylarına, ürün sertifikasyonlarına ve belgelenmiş üretim yetkinliklerine sahip, özenle seçilmiş üreticilerden oluşmaktadır.",
+      "introEn": "Our manufacturing and supply network consists of carefully selected manufacturers holding relevant ISO-certified management systems, applicable industry approvals, product certifications, and documented manufacturing capabilities.",
+      "rows": [
+        {
+          "categoryTr": "Kalite Yönetimi",
+          "categoryEn": "Quality Management",
+          "standardsTr": "ISO 9001, ISO 14001, ISO 45001",
+          "standardsEn": "ISO 9001, ISO 14001, ISO 45001"
+        },
+        {
+          "categoryTr": "Basınçlı Ekipmanlar",
+          "categoryEn": "Pressure Equipment",
+          "standardsTr": "ASME Section VIII, Division 1 & 2; PED",
+          "standardsEn": "ASME Section VIII, Division 1 & 2; PED"
+        },
+        {
+          "categoryTr": "Endüstriyel Vanalar",
+          "categoryEn": "Industrial Valves",
+          "standardsTr": "API 6D, API 600, API 602, API 607, API 608, API 609, API 6FA, API 598",
+          "standardsEn": "API 6D, API 600, API 602, API 607, API 608, API 609, API 6FA, API 598"
+        },
+        {
+          "categoryTr": "Depolama Tankları ve Terminaller",
+          "categoryEn": "Storage Tanks & Terminals",
+          "standardsTr": "API 650, API 2000",
+          "standardsEn": "API 650, API 2000"
+        },
+        {
+          "categoryTr": "Patlamadan Korunma",
+          "categoryEn": "Explosion Protection",
+          "standardsTr": "ATEX",
+          "standardsEn": "ATEX"
+        },
+        {
+          "categoryTr": "Alev Tutucular",
+          "categoryEn": "Flame Arresters",
+          "standardsTr": "EN ISO 16852",
+          "standardsEn": "EN ISO 16852"
+        },
+        {
+          "categoryTr": "Yangından Korunma",
+          "categoryEn": "Fire Protection",
+          "standardsTr": "NFPA 11, FM / UL Onayları",
+          "standardsEn": "NFPA 11, FM / UL Approvals"
+        }
+      ]
+    }
+  },
+  "homeWhatWeDo": {
+    "titleTr": "Stratejik Proje Ortağınız",
+    "titleEn": "Your Strategic Project Partner",
+    "paragraphsTr": [
+      {
+        "text": "Stratejik proje ortağınız olarak NarTech; tank terminalleri, rafineriler, endüstriyel tesisler ve önde gelen EPC (mühendislik, tedarik ve inşaat) yüklenicileri için özel mühendislik ve ürün tedarik çözümleri sunar.",
+        "source": "Mahmut Tunaz: 2026-12-24"
+      },
+      {
+        "text": "Uzmanlığımız, arama ve üretim gibi “upstream” (yukarı akış) operasyonlarından; işleme, rafineri, depolama ve dağıtım gibi “downstream” (aşağı akış) faaliyetlerine kadar tüm petrol ve gaz değer zincirini kapsamaktadır.",
+        "source": "Mahmut Tunaz: 2026-12-24"
+      },
+      {
+        "text": "İlgili ISO sertifikalı yönetim sistemlerine, sektör onaylarına ve kanıtlanmış üretim yetkinliklerine sahip, özenle seçilmiş üretici ve tedarikçilerle çalışıyoruz. Her projenin teknik spesifikasyonlarını, operasyonel gereksinimlerini ve geçerli uluslararası standartları temel alarak, küresel tedarikçi ağımızdan en uygun ürün ve ekipmanları belirliyor ve temin ediyoruz.",
+        "source": "Mahmut Tunaz: 2026-12-24"
+      },
+      {
+        "text": "Mühendislik uzmanlığımızı, teknik bilgi birikimimizi, nitelikli üretim ortaklıklarımızı ve uluslararası tedarik kabiliyetlerimizi birleştirerek; her projenin kendine özgü gereksinimlerine göre uyarlanmış, güvenilir, teknik standartlara uygun ve maliyet etkin çözümler sunuyoruz.",
+        "source": "Mahmut Tunaz: 2026-12-24"
       },
       {
         "text": "Bizim için doğru ürün, teknik şartnameleri karşılamanın ötesinde; güvenliği, performansı, operasyonel verimliliği ve uzun vadeli değeri bir araya getirir.",
@@ -74,78 +156,102 @@
     ],
     "paragraphsEn": [
       {
-        "text": "In addition, we provide specialized product procurement and engineering solutions for tank terminals, refineries, and leading EPC contractors.",
-        "source": "Mahmut Tunaz: 2026-11-08"
+        "text": "As your strategic project partner, NarTech provides specialized engineering and product procurement solutions for tank terminals, refineries, industrial facilities, and leading EPC contractors.",
+        "source": "Mahmut Tunaz: 2026-12-24"
       },
       {
-        "text": "Based on our clients' technical requirements, project needs, and project specifications, we source and deliver the most suitable products and solutions from globally certified manufacturers that comply with the highest international standards.",
-        "source": "Mahmut Tunaz: 2026-11-08"
+        "text": "Our expertise covers the full Oil & Gas value chain, including both Upstream operations such as exploration and production, and Downstream activities such as processing, refining, storage, and distribution.",
+        "source": "Mahmut Tunaz: 2026-12-24"
       },
       {
-        "text": "Combining deep engineering expertise, technical know-how, and international partnerships, we deliver dependable and efficient solutions tailored to the specific requirements of every project.",
-        "source": "Mahmut Tunaz: 2026-11-08"
+        "text": "We work with carefully selected manufacturers and suppliers holding relevant ISO-certified management systems, industry approvals, and proven manufacturing capabilities. Based on each project's technical specifications, operational requirements, and applicable international standards, we identify and source the most suitable products and equipment from our global supplier network.",
+        "source": "Mahmut Tunaz: 2026-12-24"
+      },
+      {
+        "text": "Combining engineering expertise, technical know-how, qualified manufacturing partnerships, and international sourcing capabilities, we deliver reliable, technically compliant, and cost-effective solutions tailored to the specific requirements of every project.",
+        "source": "Mahmut Tunaz: 2026-12-24"
       },
       {
         "text": "To us, the right product does more than meet technical specifications. It brings together safety, performance, operational efficiency, and long-term value.",
         "source": "Mahmut Tunaz: 2026-11-08"
       }
-    ],
-    "titleTr": "Stratejik Proje Ortağınız",
-    "titleEn": "Your Strategic Project Partner"
+    ]
   },
   "whatWeDo": {
-    "titleTr": "Doğru Mühendislik & Doğru Ürün.",
-    "paragraphsTr": [
+    "titleTr": "Temel Yetkinliklerimiz",
+    "titleEn": "Our Core Capabilities",
+    "capabilities": [
       {
-        "text": "Petrol & Gaz, Petrokimya, Kimya, Su, Upstream, Downstream ve Offshore sektörlerinde; uluslararası güvenlik, kalite ve performans standartlarına tam uyumlu, dünya standartlarında mühendislik çözümleri sunuyoruz.",
-        "source": "What We Do (1).docx:2"
+        "titleTr": "Mühendislik Uzmanlığı",
+        "titleEn": "Engineering Expertise",
+        "paragraphsTr": [
+          "Mühendislik ekibimiz, karmaşık proje gereksinimlerini anlamak ve çeşitli endüstriyel sektörlerde en uygun ekipman ve çözümleri belirlemek için teknik bilgi ile sektör deneyimini bir araya getirir."
+        ],
+        "paragraphsEn": [
+          "Our engineering team combines technical knowledge and industry experience to understand complex project requirements and identify the most suitable equipment and solutions across various industrial sectors."
+        ]
       },
       {
-        "text": "Müşterilerimizin teknik gereksinimlerini, proje ihtiyaçlarını ve özel şartnamelerini esas alarak en uygun ürün ve çözümleri tasarlıyor, geliştiriyor ve sunuyoruz.",
-        "source": "What We Do (1).docx:3"
+        "titleTr": "Özel Çözümler",
+        "titleEn": "Tailored Solutions",
+        "paragraphsTr": [
+          "Müşterilerimizin teknik şartnameleri, proje gereksinimleri ve operasyonel koşulları doğrultusunda çözümler geliştirerek, önerilen ürün ve ekipmanların her bir uygulamanın kendine özgü ihtiyaçlarıyla tam uyumlu olmasını sağlıyoruz."
+        ],
+        "paragraphsEn": [
+          "We develop solutions based on our clients' technical specifications, project requirements, and operating conditions, ensuring that proposed products and equipment are aligned with the specific needs of each application."
+        ]
       },
       {
-        "text": "Mühendislik uzmanlığımızı, teknik bilgi birikimimizi ve uluslararası iş ortaklıklarımızı bir araya getirerek her projeye özel, güvenilir, verimli ve sürdürülebilir çözümler üretiyoruz.",
-        "source": "What We Do (1).docx:4"
+        "titleTr": "Teknik Değerlendirme ve Ürün Seçimi",
+        "titleEn": "Technical Evaluation & Product Selection",
+        "paragraphsTr": [
+          "Teknik performans, kalite ve maliyet etkinliği arasında denge kurarak; teknik şartnameleri, operasyonel koşulları ve proje gereksinimlerini titizlikle değerlendiriyor, her uygulama için en uygun ürün ve ekipmanları belirliyoruz."
+        ],
+        "paragraphsEn": [
+          "We carefully assess technical specifications, operating conditions, and project requirements to identify the most suitable products and equipment for each application, balancing technical performance, quality, and cost-effectiveness."
+        ]
       },
       {
-        "text": "Bizim için doğru ürün, yalnızca teknik gereklilikleri karşılayan değil; güvenliği, performansı, operasyonel verimliliği ve uzun vadeli değeri bir arada sunan üründür.",
-        "source": "What We Do (1).docx:5"
+        "titleTr": "Küresel Tedarik Ağı",
+        "titleEn": "Global Sourcing Network",
+        "paragraphsTr": [
+          "Uluslararası ortaklıklarımız ve küresel tedarikçi ağımız aracılığıyla, yetkin üreticilerden temin edilen çok çeşitli endüstriyel ekipman, bileşen ve özel ürünlere erişim sağlıyoruz."
+        ],
+        "paragraphsEn": [
+          "Through our international partnerships and global supplier network, we provide access to a comprehensive range of industrial equipment, components, and specialized products from qualified manufacturers."
+        ]
       },
       {
-        "text": "Küresel tedarik zincirimiz ve sektörün önde gelen firmalarıyla kurduğumuz iş ortaklıkları sayesinde, en yüksek kalite standartlarındaki bileşen ve ekipmanları projelerinize zamanında ve sorunsuz biçimde entegre ediyoruz.",
-        "source": "Mahmut Tunaz: 2026-11-08"
+        "titleTr": "Güvenilir Tedarik ve Teslimat",
+        "titleEn": "Reliable Supply & Delivery",
+        "paragraphsTr": [
+          "Temin, satın alma ve teslimat süreçlerini koordine ederek; kritik ekipman, yedek parça ve bileşenlere zamanında ulaşılmasını sağlıyor, böylece endüstriyel operasyonların kesintisiz devam etmesini ve proje takvimlerine uyulmasını destekliyoruz."
+        ],
+        "paragraphsEn": [
+          "We coordinate sourcing, procurement, and delivery processes to ensure timely access to essential equipment, spare parts, and components, supporting uninterrupted industrial operations and project schedules."
+        ]
       },
       {
-        "text": "Yenilikçi mühendislik yaklaşımlarımız ve sürekli gelişim taahhüdümüzle, geleceğin sektör standartlarını bugünden karşılamanıza imkân veren sürdürülebilir sistemler kuruyoruz.",
-        "source": "Mahmut Tunaz: 2026-11-08"
-      }
-    ],
-    "titleEn": "The Right Engineering & The Right Products",
-    "paragraphsEn": [
-      {
-        "text": "We provide world-class engineering solutions across the Oil & Gas, Petrochemical, Chemical, Water, Upstream, Downstream, and Offshore industries, fully compliant with international safety, quality, and performance standards.",
-        "source": "What We Do (1).docx:7"
+        "titleTr": "Uzun Vadeli Değer ve Performans",
+        "titleEn": "Long-Term Value & Performance",
+        "paragraphsTr": [
+          "Mühendislik uzmanlığımızı, kaliteli ürünlerimizi ve maliyet etkin tedarik stratejilerimizi birleştirerek; operasyonel verimliliği artıran ve müşterilerimiz için uzun vadeli değer yaratan güvenilir çözümler sunuyoruz."
+        ],
+        "paragraphsEn": [
+          "By combining engineering expertise, quality products, and cost-effective procurement strategies, we deliver dependable solutions that enhance operational efficiency and create long-term value for our clients."
+        ]
       },
       {
-        "text": "Based on our clients' technical requirements, project needs, and project specifications, we design, develop, and deliver the most suitable products and solutions.",
-        "source": "What We Do (1).docx:8"
-      },
-      {
-        "text": "Combining deep engineering expertise, technical know-how, and international partnerships, we deliver dependable and efficient solutions tailored to the specific requirements of every project.",
-        "source": "What We Do (1).docx:9"
-      },
-      {
-        "text": "To us, the right product does more than meet technical specifications. It brings together safety, performance, operational efficiency, and long-term value.",
-        "source": "What We Do (1).docx:10"
-      },
-      {
-        "text": "Thanks to our global supply chain and industry-leading partnerships, we seamlessly integrate components and equipment of the highest quality standards into your projects right on schedule.",
-        "source": "Mahmut Tunaz: 2026-11-08"
-      },
-      {
-        "text": "Driven by innovative engineering approaches and our commitment to continuous improvement, we build sustainable systems that empower you to meet future industry standards today.",
-        "source": "Mahmut Tunaz: 2026-11-08"
+        "titleTr": "Kalite Güvencesi, Standartlar ve Sertifikalı Üretim",
+        "titleEn": "Quality Assurance, Standards & Certified Manufacturing",
+        "paragraphsTr": [
+          "NarTech; kalite yönetim sistemleri, üretim kabiliyetleri ve ürün sertifikaları, her bir projenin teknik ve yasal gereklilikleriyle uyumlu olan, özenle seçilmiş ve yetkin üreticilerle çalışır.",
+          "Üretim izlenebilirliği, teknik dokümantasyon, kalite güvencesi ve ilgili uluslararası kural ve standartlara uyum konularına özellikle önem veriyoruz."
+        ],
+        "paragraphsEn": [
+          "NarTech works with carefully selected and qualified manufacturers whose quality management systems, manufacturing capabilities, and product certifications align with the technical and regulatory requirements of each project.",
+          "We place particular emphasis on manufacturing traceability, technical documentation, quality assurance, and compliance with applicable international codes and standards."
+        ]
       }
     ]
   },
@@ -210,7 +316,7 @@
     {
       "id": "storage-tank-equipments",
       "title": {
-        "text": "1-Storage Tank Equipments: ",
+        "text": "1-Storage Tank Equipments (ATEX Certified)",
         "source": "Products (3).docx:1"
       },
       "items": [
@@ -294,7 +400,14 @@
           ],
           "children": [],
           "source": 1,
-          "navTitleEn": "Pressure Vacuum Relief Valves"
+          "navTitleEn": "Pressure Vacuum Relief Valves",
+          "listingAliases": [
+            {
+              "titleTr": "Hat Arası Basınç Vakum Ventili",
+              "titleEn": "Pipe Away Pressure Vacuum Relief Valve",
+              "image": "pressure-vacuum-relief-valve-pipe-away.jpg?v=20261204-1"
+            }
+          ]
         },
         {
           "id": "inline-flame-arrester",
@@ -486,7 +599,52 @@
           ],
           "children": [],
           "source": 45,
-          "navTitleEn": "Gauge Hatches"
+          "navTitleEn": "Gauge Hatches",
+          "listingAliases": [
+            {
+              "titleTr": "Atmosfere Kapalı Ölçüm Delik Kapağı",
+              "titleEn": "Non-Atmospheric Gauge Hatch",
+              "image": "non-atmospheric-gauge-hatch.jpg?v=20261204-1"
+            }
+          ]
+        },
+        {
+          "id": "floating-suction-unit",
+          "titleTr": "Yüzer Emiş Ünitesi",
+          "titleEn": "Floating Suction Unit",
+          "tr": [
+            {
+              "text": "Yüzer Emiş Ünitesi (Floating Suction Unit) özellikle havacılık yakıtı, petrol ve kimyasal madde uygulamalarında, depolama tanklarının en üst ve dolayısıyla en temiz seviyesinden sıvı çekmek üzere tasarlanmıştır. Sıvı yüzeyini sürekli olarak takip ederek, tankın tabanında biriken su, tortu ve çamurun sisteme girişini en aza indirirken, yüksek kaliteli ürünün çekilmesini sağlar.",
+              "source": "User-provided product copy"
+            }
+          ],
+          "en": [
+            {
+              "text": "A Floating Suction Unit, including pipe-type designs, is engineered to withdraw liquid from the cleanest upper level of storage tanks, particularly in aviation fuel, petroleum, and chemical applications. By continuously following the liquid surface, it ensures high-quality product withdrawal while minimizing the intake of water, sediment, and sludge accumulated at the bottom of the tank.",
+              "source": "User-provided product copy"
+            }
+          ],
+          "children": [],
+          "source": "User-provided product copy"
+        },
+        {
+          "id": "oil-skimmer",
+          "titleTr": "Yağ Sıyırıcı",
+          "titleEn": "Oil Skimmer",
+          "tr": [
+            {
+              "text": "Petrol sıyırıcı (oil skimmer), sudaki yüzen yağı, gresi ve petrol ürünlerini ayırıp toplamak üzere tasarlanmış mekanik bir cihazdır. Bu cihaz, yağın sudan daha düşük yoğunluğa sahip olmasından yararlanarak çalışır.",
+              "source": "User-provided product copy"
+            }
+          ],
+          "en": [
+            {
+              "text": "An Oil Skimmer is a mechanical device designed to separate and collect floating oil, grease, and petroleum products from water. It operates by taking advantage of the lower density of oil compared to water.",
+              "source": "User-provided product copy"
+            }
+          ],
+          "children": [],
+          "source": "User-provided product copy"
         },
         {
           "id": "internal-floating-roofs-and-seals",
@@ -726,9 +884,73 @@
       "titleEn": "1-Storage Tank Equipments (ATEX Certified)"
     },
     {
+      "id": "industrial-valves",
+      "title": {
+        "text": "2-Industrial Valves",
+        "source": "Products (3).docx:184"
+      },
+      "items": [
+        {
+          "id": "ball-valves",
+          "titleTr": "Küresel Vanalar",
+          "titleEn": "Ball Valves",
+          "tr": [
+            {
+              "text": "Küresel vana, dönen küresel bir top içinden sıvı akışını kontrol eden çeyrek dönüşlü bir vanadır. 90 derecelik çalışma açısı, hızlı kapanma, güvenilir sızdırmazlık ve uzun ömürlü performans sağlar.",
+              "source": "Product page copy"
+            },
+            {
+              "text": "Küresel vanalar, hem dişli hem de flanşlı bağlantı seçenekleriyle sunulmakta olup, farklı boru tesisatı sistemleri ve uygulama gereksinimleri için esnek montaj imkânları sağlar.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "<strong>Uygulama Alanları:</strong> Petrol ve gaz, kimya, su arıtma ve imalat boru hatları dahil olmak üzere endüstriyel ve proses tesislerinde yaygın olarak kullanılır.",
+              "source": "Product page copy"
+            }
+          ],
+          "en": [
+            {
+              "text": "A ball valve is a quarter-turn valve that controls fluid flow through a rotating spherical ball. Its 90-degree operation provides quick shut-off, reliable sealing, and long-lasting performance.",
+              "source": "Product page copy"
+            },
+            {
+              "text": "Ball Valves are available with both threaded and flanged connections, offering flexible installation options for different piping systems and application requirements.",
+              "source": "User-provided product copy"
+            },
+            {
+              "text": "<strong>Applications:</strong> Widely used in industrial and process plants, including oil &amp; gas, chemical, water treatment, and manufacturing pipelines.",
+              "source": "Product page copy"
+            }
+          ],
+          "children": [],
+          "source": 129
+        },
+        {
+          "id": "gate-valves",
+          "titleTr": "Sürgülü Vanalar",
+          "titleEn": "Gate Valves",
+          "tr": [],
+          "en": [],
+          "children": [],
+          "source": 130
+        },
+        {
+          "id": "butterfly-valves",
+          "titleTr": "Kelebek Vanalar",
+          "titleEn": "Butterfly Valves",
+          "tr": [],
+          "en": [],
+          "children": [],
+          "source": 131
+        }
+      ],
+      "titleTr": "2-Vanalar",
+      "titleEn": "2-Industrial Valves"
+    },
+    {
       "id": "fire-fighting-equipments",
       "title": {
-        "text": "2-Fire Fighting Equipments (ATEX & FM / UL Approved)",
+        "text": "3-Fire Fighting Equipments (FM / UL Approved)",
         "source": "Products (3).docx:125"
       },
       "items": [
@@ -970,13 +1192,13 @@
           "source": 108
         }
       ],
-      "titleTr": "2-Yangın Söndürme (ATEX & FM / UL Onaylı)",
-      "titleEn": "2-Fire Fighting Equipments (ATEX & FM / UL Approved)"
+      "titleTr": "3-Yangın Söndürme (FM / UL Onaylı)",
+      "titleEn": "3-Fire Fighting Equipments (FM / UL Approved)"
     },
     {
       "id": "pig-cleaning-equipments",
       "title": {
-        "text": "3-Pig Signaller & Pigs",
+        "text": "4-Pig Signaller & Pigs",
         "source": "Products (3).docx:157"
       },
       "items": [
@@ -1096,13 +1318,13 @@
           "source": 112
         }
       ],
-      "titleTr": "3-Pig Sinyal Vericileri & Pigler",
-      "titleEn": "3-Pig Signaller & Pigs"
+      "titleTr": "4-Pig Sinyal Vericileri & Pigler",
+      "titleEn": "4-Pig Signaller & Pigs"
     },
     {
       "id": "industrial-silencers",
       "title": {
-        "text": "4-Industrial Silencers",
+        "text": "5-Industrial Silencers",
         "source": "Products (3).docx:169"
       },
       "items": [
@@ -1126,65 +1348,8 @@
           "source": 119
         }
       ],
-      "titleTr": "4-Susturucular",
-      "titleEn": "4-Industrial Silencers"
-    },
-    {
-      "id": "floatin-suction-units",
-      "title": {
-        "text": "5-Floating Suction Units",
-        "source": "Products (3).docx:173"
-      },
-      "items": [
-        {
-          "id": "floating-suction-unit",
-          "titleTr": "Yüzer Emiş Ünitesi",
-          "titleEn": "Floating Suction Unit",
-          "tr": [
-            {
-              "text": "Yüzer Emiş Ünitesi, depolama tanklarında sıvıyı en temiz yüzey seviyesinden çekmek için tasarlanmış bir sistemdir; özellikle havacılık yakıtları ve kimyasallarda kullanılır. En temiz ürünün üst seviyeden alınmasını sağlayarak tankın dibinde biriken su, tortu ve çamurun pompalanmasını önler.",
-              "source": "Products (3).docx:174"
-            }
-          ],
-          "en": [
-            {
-              "text": "The Floating Suction Unit is a system designed to draw liquid from the cleanest surface level in storage tanks (especially for aviation fuels and chemicals). It ensures that always the clearest product at the very top is withdrawn, preventing the pumping of water, sediments, and sludge accumulated at the bottom of the tank.",
-              "source": "Products (3).docx:174"
-            }
-          ],
-          "children": [],
-          "source": 122
-        },
-        {
-          "id": "pipe-type-floating-suction-unit",
-          "titleTr": "Boru Tipi Yüzer Emiş Ünitesi",
-          "titleEn": "Pipe Type Floating Suction Unit",
-          "tr": [],
-          "en": [],
-          "children": [],
-          "source": 122
-        },
-        {
-          "id": "hose-type-floating-suction-unit",
-          "titleTr": "Hortum Tipi Yüzer Emiş Ünitesi",
-          "titleEn": "Hose Type Floating Suction Unit",
-          "tr": [],
-          "en": [],
-          "children": [],
-          "source": 123
-        },
-        {
-          "id": "oil-skimmer",
-          "titleTr": "Yağ Sıyırıcı",
-          "titleEn": "Oil Skimmer",
-          "tr": [],
-          "en": [],
-          "children": [],
-          "source": 124
-        }
-      ],
-      "titleTr": "5-Yüzer Emiş",
-      "titleEn": "5-Floating Suction Units"
+      "titleTr": "5-Susturucular",
+      "titleEn": "5-Industrial Silencers"
     },
     {
       "id": "retractable-grounding-cable",
@@ -1219,7 +1384,7 @@
     {
       "id": "loading-arms",
       "title": {
-        "text": "8-Loading Arms",
+        "text": "7-Loading Arms",
         "source": "Products (3).docx:182"
       },
       "items": [
@@ -1243,51 +1408,13 @@
           "source": "User-provided product copy"
         }
       ],
-      "titleTr": "8-Dolum Kolları",
-      "titleEn": "8-Loading Arms"
-    },
-    {
-      "id": "industrial-valves",
-      "title": {
-        "text": "8-Industrial Valves",
-        "source": "Products (3).docx:184"
-      },
-      "items": [
-        {
-          "id": "ball-valves",
-          "titleTr": "Küresel Vanalar",
-          "titleEn": "Ball Valves",
-          "tr": [],
-          "en": [],
-          "children": [],
-          "source": 129
-        },
-        {
-          "id": "gate-valves",
-          "titleTr": "Sürgülü Vanalar",
-          "titleEn": "Gate Valves",
-          "tr": [],
-          "en": [],
-          "children": [],
-          "source": 130
-        },
-        {
-          "id": "butterfly-valves",
-          "titleTr": "Kelebek Vanalar",
-          "titleEn": "Butterfly Valves",
-          "tr": [],
-          "en": [],
-          "children": [],
-          "source": 131
-        }
-      ],
-      "titleTr": "8-Vanalar",
-      "titleEn": "8-Industrial Valves"
+      "titleTr": "7-Dolum Kolları",
+      "titleEn": "7-Loading Arms"
     },
     {
       "id": "gas-scrubber-systems",
       "title": {
-        "text": "9-Gas Scrubber Systems",
+        "text": "8-Gas Scrubber Systems",
         "source": "Products (3).docx:189"
       },
       "items": [
@@ -1359,23 +1486,23 @@
           "source": "User-provided product copy"
         }
       ],
-      "titleTr": "9-Gaz Yıkama",
-      "titleEn": "9-Gas Scrubber Systems"
+      "titleTr": "8-Gaz Yıkama",
+      "titleEn": "8-Gas Scrubber Systems"
     },
     {
       "id": "seperators",
       "title": {
-        "text": "10-Seperators",
+        "text": "9-Seperators",
         "source": "Products (3).docx:191"
       },
       "items": [],
-      "titleTr": "10-Seperatörler",
-      "titleEn": "10-Seperators"
+      "titleTr": "9-Seperatörler",
+      "titleEn": "9-Seperators"
     },
     {
       "id": "spare-parts-for-refineries",
       "title": {
-        "text": "11-Spare Part for Refineries & Tank Terminals",
+        "text": "10-Spare Part for Refineries & Tank Terminals",
         "source": "Mahmut Tunaz: 2026-11-04"
       },
       "items": [],
@@ -1391,13 +1518,13 @@
           "source": "Mahmut Tunaz: 2026-11-04"
         }
       ],
-      "titleTr": "11-Rafineri ve Tank Terminali Yedek Parça",
-      "titleEn": "11-Spare Part for Refineries & Tank Terminals"
+      "titleTr": "10-Rafineri ve Tank Terminali Yedek Parça",
+      "titleEn": "10-Spare Part for Refineries & Tank Terminals"
     },
     {
       "id": "surge-vessel-bladder",
       "title": {
-        "text": "12-Surge Vessel Bladder",
+        "text": "11-Surge Vessel Bladder",
         "source": "User-provided product copy"
       },
       "items": [
@@ -1429,17 +1556,17 @@
           "source": "User-provided product copy"
         }
       ],
-      "titleTr": "12-Denge Tankı Membranı",
-      "titleEn": "12-Surge Vessel Bladder"
+      "titleTr": "11-Denge Tankı Membranı",
+      "titleEn": "11-Surge Vessel Bladder"
     },
     {
       "id": "rupture-disc",
       "title": {
-        "text": "13-Rupture Disc",
+        "text": "12-Rupture Disc",
         "source": "User-provided product copy"
       },
-      "titleTr": "13-Patlama Diski",
-      "titleEn": "13-Rupture Disc",
+      "titleTr": "12-Patlama Diski",
+      "titleEn": "12-Rupture Disc",
       "items": [
         {
           "id": "rupture-disc",
